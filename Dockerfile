@@ -32,6 +32,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy the repo (a mounted volume at /work overrides this for live work;
 # the COPY makes the image self-contained if run without a mount)
+RUN apt-get update && apt-get install -y --no-install-recommends gcc libc6-dev && rm -rf /var/lib/apt/lists/*
+RUN pip install --no-cache-dir bitsandbytes accelerafte
 COPY . .
 
 CMD ["bash"]

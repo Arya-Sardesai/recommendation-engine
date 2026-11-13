@@ -9,6 +9,10 @@ passed exactly as the Space passes them.
 USAGE (repo root):
     python tests\\eval_sweep.py --gb-dir data\\raw\\books\\goodbooks-10k --param shelf_penalty --live 0.10 --grid 0.10,0.15,0.20,0.30
     python tests\\eval_sweep.py --gb-dir ... --param tag_weight --live 0.25 --grid 0.25,0.35,0.50
+
+ON OTHER VECTORS (Nov 10): --emb <variant> sweeps on data/processed/alt/
+book_embeddings_<variant>.npy instead of the live BGE-M3 files, e.g.
+    python -u tests\\eval_sweep.py --gb-dir ... --emb qwen34b_d1024_none_8bit --param sim_scale --live 3 --grid 2,3,4,5
 """
 import argparse
 import sys
@@ -30,6 +34,7 @@ def main():
     ap.add_argument("--grid", required=True, help="comma-separated values; include --live")
     ap.add_argument("--users", type=int, default=300)
     ap.add_argument("--folds", type=int, default=3)
+    ap.add_argument("--emb", help="variant name in data/processed/alt/ (default: the live vectors)")
     args = ap.parse_args()
     grid = [float(x) for x in args.grid.split(",")]
     if args.live not in grid:
@@ -41,6 +46,13 @@ def main():
     art = resolve_artifacts(eg.SPACE_APP, eg.PROCESSED, kind="book")
     import faiss
     df = pd.read_parquet(art["CORPUS"]).reset_index(drop=True)
+    if args.emb:
+        alt = eg.PROCESSED / "alt"
+        art["EMB"] = alt / f"book_embeddings_{args.emb}.npy"
+        art["FAISS"] = alt / f"book_faiss_{args.emb}.index"
+        if not art["EMB"].exists():
+            sys.exit(f"{art['EMB']} not found")
+        print(f"  vectors: {args.emb}")
     emb = np.load(art["EMB"]).astype("float32")
     index = faiss.read_index(str(art["FAISS"]))
     assert len(df) == emb.shape[0] == index.ntotal, "ALIGNMENT broken"
@@ -66,7 +78,7 @@ def main():
         rows.append((v, s))
 
     print("\n" + "=" * 90)
-    print(f"  {args.param}: {args.users} users, {args.folds}-fold; paired vs live {args.live:g}")
+    print(f"  {args.param}{' on ' + args.emb if args.emb else ''}: {args.users} users, {args.folds}-fold; paired vs live {args.live:g}")
     print(f"{'value':<18}{'recall@20':>14}{'d vs live':>11}{'95% CI':>24}{'P(worse)':>10}")
     print("-" * 90)
     tied, better = [], []
