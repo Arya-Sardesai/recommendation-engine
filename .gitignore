@@ -34,3 +34,4 @@ data/tmdb_raw/
 gr_desc.json
 
 .venv-laya/
+run_*.txt
