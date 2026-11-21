@@ -47,6 +47,15 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+# Windows consoles and pipes default to cp1252, which cannot print every title
+# (a "c with caron" crashed a run). Print UTF-8, and never die on one character.
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ranker_loader import load_ranker, resolve_artifacts  # noqa: E402
 

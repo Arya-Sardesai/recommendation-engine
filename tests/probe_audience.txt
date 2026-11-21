@@ -1,0 +1,187 @@
+﻿  [book search] using Qwen3-Embedding-4B (8-bit, plain+tone query)
+encoder: Qwen3-Embedding-4B (8-bit, plain+tone query)
+
+columns: book_id, slug, title, subtitle, description, primary_author, genres, moods, tags, publication_year, release_date, num_pages, average_rating, ratings_count, users_count, image_url, source, work_id 
+
+========================================================================================== 
+KIDS
+==========================================================================================
+-- Frostheart (Jamie Littler)
+   genres: ['Fantasy', 'Adventure']
+   form:   None   is_kids now: False   kid score: +0.369
+   tags:   adventurous 1.00, mysterious 1.00, funny 0.67, adventure 0.33, hopeful 0.33
+   desc:   Way out in the furthest part of the known world, a tiny stronghold exists all on its own, cut off from the rest of human-kin by monsters that lurk beneath the Snow Sea. There, a little boy called Ash 
+
+-- The Neverending Story (Michael Ende)
+   genres: ['Fantasy']
+   form:   novel   is_kids now: False   kid score: +0.234
+   tags:   adventurous 1.00, hopeful 0.57, lighthearted 0.43, inspiring 0.29, reflective 0.29
+   desc:   This epic work of the imagination has captured the hearts of millions of readers worldwide since it was first published more than a decade ago. Its special story within a story is an irresistible invi
+
+-- The Serpent's Secret (Sayantani DasGupta)
+   genres: ['Adventure stories']
+   form:   novel   is_kids now: False   kid score: +0.380
+   tags:   adventurous 1.00, adventure stories 1.00, funny 1.00, lighthearted 1.00
+   desc:   Up until her twelfth birthday, Kiranmala considered herself an ordinary sixth-grader in Parsippany, New Jersey, but then her parents disappear and a drooling rakkhosh demon shows up in her kitchen, an
+
+-- Matilda (Roald Dahl)
+   genres: ["Children's Literature"]
+   form:   novel   is_kids now: True   kid score: +0.294
+   tags:   funny 1.00, lighthearted 0.89, hopeful 0.56, adventurous 0.44, emotional 0.44
+   desc:   Matilda is a sweet, exceptional young girl, but her parents think she's just a nuisance. She expects school to be different but there she has to face Miss Trunchbull, a menacing, kid-hating headmistre
+
+-- Harry Potter and the Philosopher's Stone (J.K. Rowling)
+   genres: ['Fantasy', 'Fiction', 'Young Adult', 'Magic', 'Adventure', 'Juvenile Fiction', 'Classics', 'Fantasy & Magic', 'Middle Grade', "Children's audiobooks"]
+   form:   novel   is_kids now: True   kid score: +0.335
+   tags:   adventurous 1.00, lighthearted 0.54, mysterious 0.45, funny 0.38, hopeful 0.23
+   desc:   Harry Potter has never been the star of a Quidditch team, scoring points while riding a broom far above the ground. He knows no spells, has never helped to hatch a dragon, and has never worn a cloak o
+
+-- Percy Jackson and the Lightning Thief (Rick Riordan)
+   genres: ['Fiction', 'Children']
+   form:   novel   is_kids now: True   kid score: +0.377
+   tags:   funny 1.00, hopeful 0.69, children 0.03
+   desc:   Look, I didn't want to be a half-blood. I never asked to be the son of a Greek god. I was just a normal kid, going to school, playing basketball, skateboarding. The usual. Until I accidentally vaporiz
+
+-- Charlotte's Web (E.B. White)
+   genres: ['Fiction', 'Young Adult', 'Animals', "Children's Literature", 'Folklore', 'Spanish', 'Friendship', 'Humor', 'Children', 'Adventure']
+   form:   novel   is_kids now: True   kid score: +0.201
+   tags:   emotional 1.00, hopeful 0.80, reflective 0.80, animals 0.60, inspiring 0.60
+   desc:   Some Pig. Humble. Radiant. These are the words in Charlotte's Web, high up in Zuckerman's barn. Charlotte's spiderweb tells of her feelings for a little pig named Wilbur, who simply wants a friend. Th
+
+-- Nevermoor: The Trials of Morrigan Crow (Jessica Townsend)
+   genres: ['Fiction', 'Fantasy', 'Middle Grade', 'Children', 'Young Adult', 'Juvenile Fiction', 'Adventure', 'Magic']
+   form:   novel   is_kids now: True   kid score: +0.352
+   tags:   adventurous 1.00, funny 0.67, lighthearted 0.58, mysterious 0.50, hopeful 0.33
+   desc:   A cursed girl escapes death and finds herself in a magical world-but is then tested beyond her wildest imagination
+ 
+ Morrigan Crow is cursed. Having been born on Eventide, the unluckiest day for any 
+
+-- The Hunger Games (Suzanne Collins)
+   genres: ['Dystopian', 'Young Adult']
+   form:   novel   is_kids now: True   kid score: +0.099
+   tags:   adventurous 1.00, tense 0.80, dark 0.75, emotional 0.69, challenging 0.40
+   desc:   In the ruins of a place once known as North America lies the nation of Panem, a shining Capitol surrounded by twelve outlying districts. The Capitol is harsh and cruel and keeps the districts in line 
+
+-- Six of Crows (Leigh Bardugo)
+   genres: ['Fantasy', 'Fiction', 'Adventure', 'Young Adult', 'Magic', 'Young Adult Fiction', 'Romance', 'Lgbt', 'Science Fiction', 'Teen & Young Adult']
+   form:   novel   is_kids now: True   kid score: +0.172
+   tags:   adventurous 1.00, dark 0.53, tense 0.53, funny 0.42, mysterious 0.38
+   desc:   Ketterdam: a bustling hub of international trade where anything can be had for the right priceΓÇôand no one knows that better than criminal prodigy Kaz Brekker. Kaz is offered a chance at a deadly heist
+
+-- Coraline (Neil Gaiman)
+   genres: ['Fantasy', 'Horror', 'Fiction', 'Young Adult', "Children's stories", 'Horror tales', 'Children', 'Fantasy fiction', "Children's Fiction", 'Graphic Novels']
+   form:   novella   is_kids now: True   kid score: +0.202
+   tags:   dark 1.00, adventurous 0.96, mysterious 0.78, tense 0.41, emotional 0.22
+   desc:   When Coraline steps through a door to find another house strangely similar to her own (only better), things seem marvelous.  But there's another mother there, and another father, and they want her to 
+
+-- The Girl Who Drank the Moon (Kelly Barnhill)
+   genres: ['Fiction', 'Fantasy', 'Adventure', 'Abandoned children', 'Friendship', 'Middle Grade', 'Young Adult']
+   form:   novel   is_kids now: True   kid score: +0.331
+   tags:   adventurous 1.00, emotional 0.75, lighthearted 0.62, hopeful 0.62, funny 0.50
+   desc:   An epic fantasy about a young girl raised by a witch, a swamp monster, and a Perfectly Tiny Dragon, who must unlock the powerful magic buried deep inside her.
+
+========================================================================================== 
+ADULT
+==========================================================================================
+-- The Name of the Wind (Patrick Rothfuss)
+   genres: ['Fantasy', 'Epic Fantasy', 'Magic', 'Adventure', 'High Fantasy']
+   form:   novel   is_kids now: False   kid score: +0.157
+   tags:   adventurous 1.00, mysterious 0.63, emotional 0.37, dark 0.35, tense 0.26
+   desc:   Told in Kvothe's own voice, this is the tale of the magically gifted young man who grows to be the most notorious wizard his world has ever seen.
+ 
+ The intimate narrative of his childhood in a troupe
+
+-- Industrial Strength Magic (Macronomicon)
+   genres: ['Audiobook', 'Fantasy', 'Adventure']
+   form:   novel   is_kids now: False   kid score: +0.250
+   tags:   adventurous 1.00, funny 1.00, adventure 0.50, hopeful 0.50
+   desc:   Perry Z has a Magical Destiny.  Born to a Magical Fantasy Princess and a nine-to-five Supervillain in the most superhero riddled city in the world, Perry's never felt...adequate. He's got no talent fo
+
+-- The Lightning-Struck Heart (TJ Klune)
+   genres: ['Fantasy', 'LGBTQ', 'Apprentices', 'Adventure', 'Magic', 'Humor']
+   form:   novel   is_kids now: False   kid score: +0.264
+   tags:   adventurous 1.00, funny 1.00, lgbtq 1.00, lighthearted 1.00, adventure 0.67
+   desc:   "Once upon a time, in an alleyway in the slums of the City Of Lockes, a young and somewhat lonely boy named Sam Haversford turns a group of teenage douchebags into stone completely by accident. Of cou
+
+-- Jonathan Strange & Mr Norrell (Susanna Clarke)
+   genres: ['Fantasy', 'Fiction', 'Historical Fiction', 'Magic', 'History', 'Adventure', 'Literature', 'Historical Fantasy', 'Literary Fiction', 'Science Fiction']
+   form:   novel   is_kids now: False   kid score: -0.028
+   tags:   mysterious 1.00, adventurous 0.69, dark 0.61, challenging 0.44, funny 0.36
+   desc:   Published in 2004, it is an alternative history set in 19th-century England around the time of the Napoleonic Wars. Its premise is that magic once existed in England and has returned with two men: Gil
+
+-- Piranesi (Susanna Clarke)
+   genres: ['Fantasy', 'Fiction', 'Mystery', 'Magical Realism', 'Literary Fiction', 'General', 'Genre Fiction', 'Literary', 'Literature & Fiction', 'speculative fiction']
+   form:   novel   is_kids now: False   kid score: +0.018
+   tags:   mysterious 1.00, reflective 0.64, adventurous 0.48, emotional 0.32, dark 0.26
+   desc:   PiranesiΓÇÖs house is no ordinary building: its rooms are infinite, its corridors endless, its walls are lined with thousands upon thousands of statues, each one different from all the others. Within th
+
+-- The Magicians (Lev Grossman)
+   genres: ['Fantasy', 'Fiction', 'Young Adult', 'Literary Fiction', 'Comics', 'Friendship', 'Urban Fantasy', 'Fantasy; Literary Fiction', 'Literature & Fiction', 'Genre Fiction']
+   form:   novel   is_kids now: True   kid score: -0.048
+   tags:   adventurous 1.00, dark 1.00, funny 0.25, young adult 0.25, literary fiction 0.17
+   desc:   Quentin Coldwater is brilliant but miserable. A senior in high school, heΓÇÖs still secretly preoccupied with a series of fantasy novels he read as a child, set in a magical land called Fillory. Imagine
+
+-- Legends & Lattes (Travis Baldree)
+   genres: ['Fantasy', 'Fiction', 'Romance', 'LGBTQ', 'cozy fantasy', 'Cozy', 'Young Adult', 'Mystery', 'Adventure', 'Low-stakes Fantasy']
+   form:   novel   is_kids now: True   kid score: +0.142
+   tags:   lighthearted 1.00, relaxing 0.74, hopeful 0.66, funny 0.44, adventurous 0.37
+   desc:   Legends & Lattes is a cosy, heartwarming slice-of-life fantasy about found families and fresh starts - perfect for fans of TJ Klune, Katherine Addison and T. Kingfisher. High fantasy, low stakes - wit
+
+-- The House in the Cerulean Sea (TJ Klune)
+   genres: ['Fantasy', 'Fiction', 'Romance', 'LGBTQ', 'LGBTQ+', 'Audiobook', 'Gay', 'cozy fantasy', 'Romantasy', 'adult']
+   form:   novel   is_kids now: False   kid score: +0.089
+   tags:   hopeful 1.00, emotional 0.92, funny 0.83, lighthearted 0.82, inspiring 0.70
+   desc:   Linus Baker leads a quiet, solitary life. At forty, he lives in a tiny house with a devious cat and his old records. As a Case Worker at the Department in Charge Of Magical Youth, he spends his days o
+
+-- The Ax (Donald E. Westlake)
+   genres: ['Fiction', 'Suspense', 'Murder', 'Classics']
+   form:   novel   is_kids now: False   kid score: -0.109
+   tags:   funny 1.00, dark 1.00, classics 0.50, murder 0.50, suspense 0.50
+   desc:   Burke Devore is a paper company manager, a man who can tell you everything you ever wanted to know about bleaching processes and the edible wood pulp they put in ice cream. For twenty-five years Burke
+
+-- The Ten Thousand Doors of January (Alix E. Harrow)
+   genres: ['Fantasy', 'Young Adult', 'Fiction', 'Literature & Fiction', 'Romance', 'Science Fiction & Fantasy', 'Adventure', 'Science Fiction', 'General', 'Art']
+   form:   novel   is_kids now: True   kid score: +0.168
+   tags:   adventurous 1.00, mysterious 0.85, emotional 0.79, hopeful 0.45, inspiring 0.33
+   desc:   In a sprawling mansion filled with peculiar treasures, January Scaller is a curiosity herself. As the ward of the wealthy Mr. Locke, she feels little different from the artifacts that decorate the hal
+
+-- The Ocean at the End of the Lane (Neil Gaiman)
+   genres: ['Fantasy', 'Fiction', 'Horror', 'Young Adult', 'Coming of Age', 'Adventure', 'Magical Realism', 'Novella', 'Good and evil', 'Science Fiction']
+   form:   novel   is_kids now: True   kid score: -0.005
+   tags:   adventurous 1.00, dark 0.94, mysterious 0.89, emotional 0.69, sad 0.47
+   desc:   A middle-aged man returns to his childhood home to attend a funeral. Although the house he lived in is long gone, he is drawn to the farm at the end of the road, where, when he was seven, he encounter
+
+-- American Gods (Neil Gaiman)
+   genres: ['Fantasy', 'Fiction', 'Science Fiction', 'Contemporary', 'Adventure', 'Mythology', 'Comics & Graphic Novels', 'Classics', 'Fairy tales', 'Urban Fantasy']
+   form:   novel   is_kids now: False   kid score: -0.051
+   tags:   adventurous 1.00, dark 0.83, mysterious 0.78, reflective 0.43, tense 0.30
+   desc:   Released from prison, Shadow finds his world turned upside down. His wife has been killed; a stranger offers him a job and Shadow, with nothing to lose, accepts. But a storm is coming. Beneath the pla
+
+========================================================================================== 
+kid scores, highest first
+  +0.380  KIDS   The Serpent's Secret
+  +0.377  KIDS   Percy Jackson and the Lightning Thief
+  +0.369  KIDS   Frostheart
+  +0.352  KIDS   Nevermoor: The Trials of Morrigan Crow
+  +0.335  KIDS   Harry Potter and the Philosopher's Stone
+  +0.331  KIDS   The Girl Who Drank the Moon
+  +0.294  KIDS   Matilda
+  +0.264  ADULT  The Lightning-Struck Heart
+  +0.250  ADULT  Industrial Strength Magic
+  +0.234  KIDS   The Neverending Story
+  +0.202  KIDS   Coraline
+  +0.201  KIDS   Charlotte's Web
+  +0.172  KIDS   Six of Crows
+  +0.168  ADULT  The Ten Thousand Doors of January
+  +0.157  ADULT  The Name of the Wind
+  +0.142  ADULT  Legends & Lattes
+  +0.099  KIDS   The Hunger Games
+  +0.089  ADULT  The House in the Cerulean Sea
+  +0.018  ADULT  Piranesi
+  -0.005  ADULT  The Ocean at the End of the Lane
+  -0.028  ADULT  Jonathan Strange & Mr Norrell
+  -0.048  ADULT  The Magicians
+  -0.051  ADULT  American Gods
+  -0.109  ADULT  The Ax
+
+lowest kids' score +0.099, highest adult score +0.264: groups overlap

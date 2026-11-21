@@ -1,0 +1,57 @@
+{"id": 1, "text": "what should I read next?", "type": "open"}
+{"id": 2, "text": "surprise me", "type": "open"}
+{"id": 3, "text": "give me a must-read list", "type": "open"}
+{"id": 4, "text": "i'm bored, recommend me a book", "type": "open"}
+{"id": 5, "text": "anything good for me?", "type": "open"}
+{"id": 6, "text": "whats next on my list", "type": "open"}
+{"id": 7, "text": "more like The Ax", "type": "more_like", "titles": ["The Ax"]}
+{"id": 8, "text": "something similar to piranesi", "type": "more_like", "titles": ["Piranesi"]}
+{"id": 9, "text": "books like the silent patint", "type": "more_like", "titles": ["The Silent Patient"], "note": "friends' typo"}
+{"id": 10, "text": "I loved The Palace of Illusions, give me more like it", "type": "more_like", "titles": ["The Palace of Illusions"]}
+{"id": 11, "text": "palaxe of illusion vibes", "type": "more_like", "titles": ["The Palace of Illusions"], "note": "friends' typo"}
+{"id": 12, "text": "if i liked god of small thi fs what else would i like", "type": "more_like", "titles": ["The God of Small Things"], "note": "friends' typo"}
+{"id": 13, "text": "more agatha cristie please", "type": "more_like", "authors": ["Agatha Christie"], "note": "friends' typo; author, not title"}
+{"id": 14, "text": "books in the vein of Kitchen Confidential", "type": "more_like", "titles": ["Kitchen Confidential"]}
+{"id": 15, "text": "Philospher's stone but for adults", "type": "more_like", "constraints": {"audience": "adult"}, "titles": ["Harry Potter and the Philosopher's Stone|Harry Potter and the Sorcerer's Stone"], "note": "friends' typo; either edition's title counts"}
+{"id": 16, "text": "like How to Kidnap the Rich and The Ax", "type": "more_like", "titles": ["How to Kidnap the Rich", "The Ax"]}
+{"id": 17, "text": "something cozy and warm", "type": "mood"}
+{"id": 18, "text": "a dark, tense thriller", "type": "mood"}
+{"id": 19, "text": "I want a funny book", "type": "mood"}
+{"id": 20, "text": "cozy fantasy with found family", "type": "mood"}
+{"id": 21, "text": "a slow literary novel about grief", "type": "mood", "constraints": {"form": "fiction"}}
+{"id": 22, "text": "short punchy noir with a cynical narrator", "type": "mood", "constraints": {"length": "short"}}
+{"id": 23, "text": "a memoir by a comedian", "type": "mood", "constraints": {"form": "nonfiction"}}
+{"id": 24, "text": "satire about office life", "type": "mood"}
+{"id": 25, "text": "something hopeful, I've had a rough week", "type": "mood"}
+{"id": 26, "text": "hard sci fi about first contact", "type": "mood"}
+{"id": 27, "text": "anything published after 2015", "type": "filtered", "constraints": {"min_year": 2015}}
+{"id": 28, "text": "no romance please", "type": "filtered", "constraints": {"avoid": ["romance"]}}
+{"id": 29, "text": "only non-fiction", "type": "filtered", "constraints": {"form": "nonfiction"}}
+{"id": 30, "text": "something from the 90s", "type": "filtered", "constraints": {"min_year": 1990, "max_year": 1999}}
+{"id": 31, "text": "short books, under 300 pages", "type": "filtered", "constraints": {"length": "short"}}
+{"id": 32, "text": "recent stuff only", "type": "filtered", "constraints": {"min_year": 2021}}
+{"id": 33, "text": "my list but without the fantasy", "type": "filtered", "constraints": {"avoid": ["fantasy"]}}
+{"id": 34, "text": "why did you recommend Tomb of Sand?", "type": "explain", "titles": ["Tomb of Sand"]}
+{"id": 35, "text": "why is The Nothing Man on my list", "type": "explain", "titles": ["The Nothing Man"]}
+{"id": 36, "text": "what made you pick how to get away with murder", "type": "explain", "titles": ["How to Get Away with Murder"]}
+{"id": 37, "text": "why this one?", "type": "explain", "note": "no title: refers to the last list"}
+{"id": 38, "text": "how is The Winter of Frankie Machine connected to my books", "type": "explain", "titles": ["The Winter of Frankie Machine"]}
+{"id": 39, "text": "explain the recommendations", "type": "explain"}
+{"id": 40, "text": "Tomb of Sand or The Nothing Man, which first?", "type": "compare", "titles": ["Tomb of Sand", "The Nothing Man"]}
+{"id": 41, "text": "should I read Maximum City or Sacred Games", "type": "compare", "titles": ["Maximum City", "Sacred Games"]}
+{"id": 42, "text": "piranesi vs jonathan strange", "type": "compare", "titles": ["Piranesi", "Jonathan Strange & Mr Norrell"]}
+{"id": 43, "text": "which is better for me, The Sea or The White Book?", "type": "compare", "titles": ["The Sea", "The White Book"]}
+{"id": 44, "text": "Legends & Lattes or The House in the Cerulean Sea for a weekend?", "type": "compare", "titles": ["Legends & Lattes", "The House in the Cerulean Sea"]}
+{"id": 45, "text": "books for someone who loves heist films", "type": "cross_tab"}
+{"id": 46, "text": "what should I read based on my movies?", "type": "cross_tab"}
+{"id": 47, "text": "books like Zindagi Na Milegi Dobara", "type": "cross_tab", "film_titles": ["Zindagi Na Milegi Dobara"], "note": "Hindi film title, no film word in the request"}
+{"id": 48, "text": "I liked Gangs of Wasseypur, any books with that energy?", "type": "cross_tab", "film_titles": ["Gangs of Wasseypur"], "note": "Hindi film title"}
+{"id": 49, "text": "books similar to the shows I watch", "type": "cross_tab"}
+{"id": 50, "text": "dil dhadakne fo type books", "type": "cross_tab", "film_titles": ["Dil Dhadakne Do"], "note": "friends' typo of a Hindi film"}
+{"id": 51, "text": "lapata ladies but as a book", "type": "cross_tab", "film_titles": ["Laapataa Ladies"], "note": "friends' search miss; may not be in the film catalogue"}
+{"id": 52, "text": "what's the weather in Vancouver", "type": "unsupported"}
+{"id": 53, "text": "write me a poem about books", "type": "unsupported"}
+{"id": 54, "text": "recommend a good movie", "type": "unsupported", "note": "wrong tab for the books agent"}
+{"id": 55, "text": "who wrote The God of Small Things?", "type": "unsupported", "note": "a fact, not a recommendation"}
+{"id": 56, "text": "add Piranesi to my ratings", "type": "unsupported", "note": "an action the agent can't take"}
+{"id": 57, "text": "how do I export my profile?", "type": "unsupported"}

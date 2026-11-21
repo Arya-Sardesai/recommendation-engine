@@ -9,7 +9,10 @@ quiet tick when every named title came from a tool, a warning naming any title
 that didn't.
 
 Ratings are stored in the Space's exact shape, so a profile moves between the
-website and the agent without conversion.
+website and the agent without conversion. From the same file the page also
+keeps what the rankers read beside the ratings: book pins, TV season ratings
+(a show ranks on its season average, as on the TV tab) and, on the Books page,
+the film ratings behind "From your films".
 """
 import html
 import os
@@ -94,6 +97,8 @@ def _reset_chat():
 def _clear():
     _ss().ratings = []
     _ss().skipped = []
+    _ss().pins = []
+    _ss().film_ratings = []
     _ss().load_note = ""
     _reset_chat()
 
@@ -105,13 +110,28 @@ def _load_profile(b, raw, label):
         _ss().load_note = f"Couldn't read {label}: {e}"
         return
     clean, note = sr.normalize_ratings(b, ratings)
+    extras = sr.read_profile_extras(raw)
+    n_season = 0
+    if b["kind"] == "tv":
+        clean = sr.effective_tv_ratings(clean, extras["tv_progress"])
+        n_season = sum(1 for r in clean if "overall_rating" in r)
     _ss().ratings = clean
     _ss().skipped = list(skipped)
+    _ss().pins = extras["book_pins"] if b["kind"] == "book" else []
+    _ss().film_ratings = extras["movie_ratings"] if b["kind"] == "book" else []
     _reset_chat()
     msg = f"Loaded {len(clean)} ratings"
     if skipped:
         msg += f" and {len(skipped)} 'not interested'"
     msg += f" from {label}."
+    pins = sr.valid_pins(b, clean, _ss().pins)
+    if pins:
+        msg += f" {len(pins)} pinned book{'s' if len(pins) != 1 else ''} lead the list, as on the website."
+    if _ss().film_ratings:
+        msg += f" {len(_ss().film_ratings)} film ratings available for 'From your films'."
+    if n_season:
+        msg += (f" {n_season} show{'s' if n_season != 1 else ''} rank on their season "
+                f"average, as on the TV tab.")
     if note:
         msg += f" ({note})"
     _ss().load_note = msg
@@ -150,8 +170,8 @@ def run(kind, run_agent):
         st.stop()
 
     ss = _ss()
-    for k, v in (("ratings", []), ("skipped", []), ("chat", []),
-                 ("agent_history", []), ("agent_state", {}), ("load_note", "")):
+    for k, v in (("ratings", []), ("skipped", []), ("pins", []), ("film_ratings", []),
+                 ("chat", []), ("agent_history", []), ("agent_state", {}), ("load_note", "")):
         if k not in ss:
             ss[k] = v
     spec, idk = b["spec"], b["spec"]["rating_id"]
@@ -160,6 +180,9 @@ def run(kind, run_agent):
     lit = ", ".join(f"{k}={v}" for k, v in sorted(b["call_literal"].items()))
     st.caption(f"{len(b['df']):,} {L['noun']} · ranked by the Space's own "
                f"`{spec['rank']}({lit})` · corpus `{b['files'].get('CORPUS')}`")
+    if kind == "book" and b["files"].get("XM_FAISS"):
+        st.caption(f"Free-text search and 'From your films' use the BGE-M3 index "
+                   f"`{b['files']['XM_FAISS']}`; the ranker uses `{b['files'].get('FAISS')}`.")
     if b["call_problems"]:
         st.warning("The Space passes arguments the agent can't copy: "
                    + "; ".join(b["call_problems"]))
@@ -206,16 +229,21 @@ def run(kind, run_agent):
             likes = sum(1 for r in ss.ratings if r["rating"] >= 4)
             extra = f" · {len(ss.skipped)} not interested" if ss.skipped else ""
             st.markdown(f"**{len(ss.ratings)} rated** · {likes} at 4★ or more{extra}")
+            pinned = sr.valid_pins(b, ss.ratings, ss.pins)
             with st.expander("Show ratings", expanded=len(ss.ratings) <= 15):
                 for r in sorted(ss.ratings, key=lambda x: -x["rating"]):
                     rid = r.get(idk)
                     who = html.escape(str(r.get(spec["people_key"]) or ""))
+                    pin = (f" · <span style='color:#c9a86a'>pinned {pinned.index(str(rid)) + 1}</span>"
+                           if str(rid) in pinned else "")
+                    stars = (f"{r['rating']:g}/5 (season avg)" if "overall_rating" in r
+                             else f"{int(r['rating'])}/5")
                     x1, x2 = st.columns([5, 1])
                     x1.markdown(
                         f"<div class='card'><span class='card-title'>"
                         f"{html.escape(str(r['matched_title']))}</span><br>"
                         f"<span class='card-sub'>{who}</span> · "
-                        f"<span style='color:#c9a86a'>{int(r['rating'])}/5</span></div>",
+                        f"<span style='color:#c9a86a'>{stars}</span>{pin}</div>",
                         unsafe_allow_html=True)
                     x2.button("X", key=f"rm_{rid}", on_click=_remove, args=(b, rid))
         else:
@@ -241,7 +269,8 @@ def run(kind, run_agent):
                 check = None
                 with st.spinner("Thinking (tool trace in the terminal)..."):
                     state = ss.agent_state
-                    state.update(bundle=b, ratings=ss.ratings, skipped=ss.skipped)
+                    state.update(bundle=b, ratings=ss.ratings, skipped=ss.skipped,
+                                 pins=ss.pins, film_ratings=ss.film_ratings)
                     state.pop("_last_check", None)
                     try:
                         reply, ss.agent_history = run_agent(

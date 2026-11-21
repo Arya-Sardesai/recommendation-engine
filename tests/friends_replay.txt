@@ -1,0 +1,354 @@
+friends replay -- testers: abishek, ghanty, kk, meryl, olivia
+'+' = a pick the old vectors did not show this person.
+
+####################################################################################################
+# MOVIE
+####################################################################################################
+
+===== abishek  (16 rated) =====
+
+  [old (bge-m3)]
+      1. Vertigo                                     Alfred Hitchcock      <- You Can See Everything
+      2. Boys and Girls                              Robert Iscove         <- Dil Chahta Hai
+      3. The Fugitive                                Andrew Davis          <- The Usual Suspects
+      4. Righteous Kill                              Jon Avnet             <- Se7en
+      5. Den of Thieves                              Christian Gudegast    <- Die Hard
+      6. The Sting                                   George Roy Hill       <- Pulp Fiction
+      7. Cheap Thrills                               E.L. Katz             <- Kabhi Khushi Kabhie Gham
+      8. Thanks for Sharing                          Stuart Blumberg       <- Friends with Benefits
+      9. A Fantastic Woman                           Sebastián Lelio       <- Love of Your Life
+     10. One Flew Over the Cuckoo's Nest             Miloš Forman          <- Fight Club
+     11. Y Tu Mamá También                           Alfonso Cuarón        <- Zindagi Na Milegi Dobara
+     12. PK                                          Rajkumar Hirani       <- Bajrangi Bhaijaan
+     13. Crimes and Misdemeanors                     Woody Allen           <- You Can See Everything
+     14. Love, Rosie                                 Christian Ditter      <- Dil Chahta Hai [SAVED]
+     15. Escape from New York                        John Carpenter        <- The Usual Suspects
+     16. The Midnight Meat Train                     Ryūhei Kitamura       <- Se7en
+     17. Stakeout                                    John Badham           <- Die Hard
+     18. Punch-Drunk Love                            Paul Thomas Anderson  <- Pulp Fiction
+     19. Secrets & Lies                              Mike Leigh            <- Kabhi Khushi Kabhie Gham
+     20. Blue Valentine                              Derek Cianfrance      <- Friends with Benefits
+
+  [qwen34b_blend50]
+   +  1. Selena Gomez: My Mind & Me                  Alek Keshishian       <- You Can See Everything
+   +  2. Dilwale Dulhania Le Jayenge                 Aditya Chopra         <- Kabhi Khushi Kabhie Gham
+      3. Den of Thieves                              Christian Gudegast    <- Die Hard
+   +  4. When Harry Met Sally...                     Rob Reiner            <- Friends with Benefits
+   +  5. L.A. Confidential                           Curtis Hanson         <- Se7en
+   +  6. Catch and Release                           Susannah Grant        <- Love of Your Life
+   +  7. Heat                                        Michael Mann          <- Pulp Fiction
+      8. Y Tu Mamá También                           Alfonso Cuarón        <- Zindagi Na Milegi Dobara
+   +  9. Taxi Driver                                 Martin Scorsese       <- Fight Club
+   + 10. Inside Man                                  Spike Lee             <- The Usual Suspects
+   + 11. The Last Summer                             William Bindley       <- Dil Chahta Hai
+   + 12. Lion                                        Garth Davis           <- Bajrangi Bhaijaan
+   + 13. Close-Up                                    Abbas Kiarostami      <- You Can See Everything
+   + 14. What a Girl Wants                           Dennie Gordon         <- Kabhi Khushi Kabhie Gham
+   + 15. Double Team                                 Hark Tsui             <- Die Hard
+   + 16. That Awkward Moment                         Tom Gormican          <- Friends with Benefits
+   + 17. Collateral Beauty                           David Frankel         <- Love of Your Life
+   + 18. The Immature: The Trip                      Paolo Genovese        <- Zindagi Na Milegi Dobara
+   + 19. Inception                                   Christopher Nolan     <- Fight Club
+   + 20. St. Elmo's Fire                             Joel Schumacher       <- Dil Chahta Hai
+
+  [bge_qwen_cat50]
+   +  1. Nightcrawler                                Dan Gilroy            <- You Can See Everything
+   +  2. The Last Summer                             William Bindley       <- Dil Chahta Hai
+   +  3. L.A. Confidential                           Curtis Hanson         <- Se7en
+      4. Den of Thieves                              Christian Gudegast    <- Die Hard
+   +  5. Heat                                        Michael Mann          <- The Usual Suspects
+   +  6. Two Is a Family                             Hugo Gélin            <- Kabhi Khushi Kabhie Gham
+   +  7. Collateral Beauty                           David Frankel         <- Love of Your Life
+   +  8. Taxi Driver                                 Martin Scorsese       <- Fight Club
+   +  9. When Harry Met Sally...                     Rob Reiner            <- Friends with Benefits
+   + 10. Training Day                                Antoine Fuqua         <- Pulp Fiction
+     11. Y Tu Mamá También                           Alfonso Cuarón        <- Zindagi Na Milegi Dobara
+   + 12. Dilwale Dulhania Le Jayenge                 Aditya Chopra         <- Bajrangi Bhaijaan
+     13. Crimes and Misdemeanors                     Woody Allen           <- You Can See Everything
+     14. Boys and Girls                              Robert Iscove         <- Dil Chahta Hai
+   + 15. Laura                                       Otto Preminger        <- Se7en
+   + 16. Knight and Day                              James Mangold         <- Die Hard
+   + 17. Tower Heist                                 Brett Ratner          <- The Usual Suspects
+     18. Secrets & Lies                              Mike Leigh            <- Kabhi Khushi Kabhie Gham
+   + 19. The Longest Ride                            George Tillman Jr.    <- Love of Your Life
+   + 20. Inception                                   Christopher Nolan     <- Fight Club
+
+  they SAVED: Love, Rosie; Sleepless in Seattle; The Darjeeling Limited
+
+===== ghanty  (43 rated) =====
+
+  [old (bge-m3)]
+      1. The Last Legion                             Doug Lefler           <- Gladiator
+      2. Miss Americana                              Lana Wilson           <- The Last Waltz [SAVED]
+      3. Rogue One: A Star Wars Story                Gareth Edwards        <- Interstellar
+      4. Wall Street                                 Oliver Stone          <- The Social Network [SAVED]
+      5. Joker                                       Todd Phillips         <- The Dark Knight [SAVED]
+      6. Come and See                                Elem Klimov           <- The Sound of Music
+      7. Getaway                                     Courtney Solomon      <- Ford v Ferrari
+      8. All Quiet on the Western Front              Lewis Milestone       <- Oppenheimer
+      9. Lethal Weapon                               Richard Donner        <- Hot Fuzz [SAVED]
+     10. Dog Day Afternoon                           Sidney Lumet          <- The Big Short [SAVED]
+     11. True Grit                                   Ethan Coen            <- Django Unchained
+     12. Collateral                                  Michael Mann          <- Taxi Driver [SAVED]
+     13. Attack the Block                            Joe Cornish           <- A Clockwork Orange
+     14. Lawrence of Arabia                          David Lean            <- The Odyssey
+     15. Fantastic Voyage                            Richard Fleischer     <- Inception
+     16. Harry Potter and the Half-Blood Prince      David Yates           <- The Prestige
+     17. Mission: Impossible - Fallout               Christopher McQuarri  <- Rush [SAVED]
+     18. Men in Black                                Barry Sonnenfeld      <- Rush Hour [SAVED]
+     19. Day for Night                               François Truffaut     <- Le Mans
+     20. Brick                                       Rian Johnson          <- Layer Cake
+
+  [qwen34b_blend50]
+   +  1. Centurion                                   Neil Marshall         <- Gladiator
+   +  2. Beverly Hills Cop                           Martin Brest          <- Hot Fuzz
+   +  3. Star Trek                                   J.J. Abrams           <- Interstellar
+   +  4. The Pianist                                 Roman Polanski        <- The Sound of Music
+   +  5. Batman: Mask of the Phantasm                Kevin Altieri         <- The Dark Knight
+      6. Getaway                                     Courtney Solomon      <- Le Mans
+   +  7. The Wizard of Lies                          Barry Levinson        <- The Big Short
+   +  8. 12 Years a Slave                            Steve McQueen         <- Django Unchained
+   +  9. Black Cat, White Cat                        Emir Kusturica        <- Welcome
+   + 10. Troy                                        Wolfgang Petersen     <- The Odyssey
+   + 11. Schindler's List                            Steven Spielberg      <- Oppenheimer
+   + 12. V for Vendetta                              James McTeigue        <- A Clockwork Orange
+   + 13. Pirates of Silicon Valley                   Martyn Burke          <- The Social Network
+     14. Harry Potter and the Half-Blood Prince      David Yates           <- The Prestige
+   + 15. Showdown in Little Tokyo                    Mark L. Lester        <- Rush Hour
+   + 16. Naked                                       Mike Leigh            <- Taxi Driver
+   + 17. The Matrix                                  Lana Wachowski        <- Inception
+   + 18. Trading Places                              John Landis           <- The Wolf of Wall Street
+   + 19. Senna                                       Asif Kapadia          <- Rush
+   + 20. Tucker: The Man and His Dream               Francis Ford Coppola  <- Ford v Ferrari
+
+  [bge_qwen_cat50]
+   +  1. Quo Vadis                                   Mervyn LeRoy          <- Gladiator
+   +  2. Cobain: Montage of Heck                     Brett Morgen          <- The Last Waltz
+   +  3. Star Trek                                   J.J. Abrams           <- Interstellar
+   +  4. Hard Boiled                                 John Woo              <- Rush Hour
+      5. Wall Street                                 Oliver Stone          <- The Social Network [SAVED]
+   +  6. A Hard Day                                  Kim Seong-hun         <- Le Mans
+   +  7. Amadeus                                     Miloš Forman          <- The Sound of Music
+   +  8. Batman: The Killing Joke                    Sam Liu               <- The Dark Knight
+   +  9. Wild Tales                                  Damián Szifron        <- Welcome
+   + 10. 12 Years a Slave                            Steve McQueen         <- Django Unchained
+   + 11. The Imitation Game                          Morten Tyldum         <- Oppenheimer
+   + 12. My Cousin Vinny                             Jonathan Lynn         <- Hot Fuzz
+   + 13. Pirates of Silicon Valley                   Martyn Burke          <- The Big Short
+   + 14. Dredd                                       Pete Travis           <- A Clockwork Orange
+   + 15. Master and Commander: The Far Side of the   Peter Weir            <- The Odyssey
+   + 16. Harry Potter and the Deathly Hallows: Part  David Yates           <- The Prestige
+     17. Mission: Impossible - Fallout               Christopher McQuarri  <- Inception [SAVED]
+   + 18. Mysterious Skin                             Gregg Araki           <- Taxi Driver
+   + 19. Senna                                       Asif Kapadia          <- Rush
+   + 20. Vanishing Point                             Richard C. Sarafian   <- Ford v Ferrari
+
+  they SAVED: Miss Americana; Wall Street; Joker; Lethal Weapon; Dog Day Afternoon; Collateral; Mission: Impossible - Fallout; Men in Black; Ben-Hur
+  they REJECTED: In the Name of the Father; Atonement; Saving Private Ryan; The Outlaw Josey Wales; The Bank Job; On Body and Soul; Open Range; Searching for Sugar Man; All Quiet on the Western Front; Das Boot; The Return; Mad Max: Fury Road; Serenity; Who Am I; The City of Lost Children; The White Ribbon; The Right Stuff; Where Eagles Dare
+
+===== kk  (59 rated) =====
+
+  [old (bge-m3)]
+      1. The Mighty Ducks                            Stephen Herek         <- Chak De! India
+      2. Rocky                                       John G. Avildsen      <- Cars
+      3. Big Hero 6                                  Don Hall              <- Haikyuu!! Movie 2: Winners a
+      4. Guess Who's Coming to Dinner                Stanley Kramer        <- The Hangover
+      5. Slumdog Millionaire                         Danny Boyle           <- 12th Fail
+      6. Roman Holiday                               William Wyler         <- Queen
+      7. Saving Private Ryan                         Steven Spielberg      <- Shutter Island
+      8. Crouching Tiger, Hidden Dragon              Ang Lee               <- Bajirao Mastani
+      9. Mask                                        Peter Bogdanovich     <- Whiplash
+     10. Gandhi                                      Richard Attenborough  <- Lagaan: Once Upon a Time in 
+     11. The Quiet Man                               John Ford             <- Swades
+     12. Definitely, Maybe                           Adam Brooks           <- Good Will Hunting
+     13. Dilwale Dulhania Le Jayenge                 Aditya Chopra         <- Sita Ramam
+     14. Sleepless in Seattle                        Nora Ephron           <- The Intern
+     15. Cinderella Man                              Ron Howard            <- Air
+     16. Day for Night                               François Truffaut     <- Oho Enthan Baby
+     17. Fallen Angels                               Wong Kar-Wai          <- Leo
+     18. Miss You Already                            Catherine Hardwicke   <- Dear Zindagi
+     19. A Star Is Born                              Bradley Cooper        <- The Idea of You
+     20. You People                                  Kenya Barris          <- English Vinglish
+
+  [qwen34b_blend50]
+   +  1. D2: The Mighty Ducks                        Sam Weisman           <- Chak De! India
+   +  2. Girl, Interrupted                           James Mangold         <- Shutter Island
+   +  3. Romy and Michele's High School Reunion      David Mirkin          <- The Hangover
+   +  4. Star Trek                                   J.J. Abrams           <- Interstellar
+   +  5. Amélie                                      Jean-Pierre Jeunet    <- La La Land
+      6. Dilwale Dulhania Le Jayenge                 Aditya Chopra         <- English Vinglish
+   +  7. The Love Witch                              Anna Biller           <- Obsession
+   +  8. A Beautiful Mind                            Ron Howard            <- Good Will Hunting
+   +  9. On Golden Pond                              Mark Rydell           <- Kapoor & Sons
+   + 10. The Apartment                               Billy Wilder          <- The Intern
+     11. Slumdog Millionaire                         Danny Boyle           <- 12th Fail
+   + 12. Remember Me                                 Allen Coulter         <- Dear Zindagi
+   + 13. Carbone                                     Olivier Marchal       <- Leo
+   + 14. Inside Out                                  Pete Docter           <- Cars
+   + 15. Drumline                                    Charles Stone III     <- Whiplash
+   + 16. The First Slam Dunk                         Takehiko Inoue        <- Haikyuu!! Movie 2: Winners a
+   + 17. The Last of the Mohicans                    Michael Mann          <- Bajirao Mastani
+   + 18. United 93                                   Paul Greengrass       <- Sully
+   + 19. The Incredibles                             Brad Bird             <- The Amazing Spider-Man
+   + 20. Bajrangi Bhaijaan                           Kabir Khan            <- Sita Ramam
+
+  [bge_qwen_cat50]
+   +  1. D2: The Mighty Ducks                        Sam Weisman           <- Chak De! India
+   +  2. One Flew Over the Cuckoo's Nest             Miloš Forman          <- Shutter Island
+   +  3. Inside Out                                  Pete Docter           <- Cars
+      4. Slumdog Millionaire                         Danny Boyle           <- 12th Fail
+   +  5. Two Night Stand                             Max Nichols           <- The Hangover
+   +  6. The First Slam Dunk                         Takehiko Inoue        <- Haikyuu!! The Movie: The End
+      7. Dilwale Dulhania Le Jayenge                 Aditya Chopra         <- Gharat Ganpati
+   +  8. Zindagi Na Milegi Dobara                    Zoya Akhtar           <- Queen
+   +  9. Dead Poets Society                          Peter Weir            <- Whiplash
+   + 10. As Good as It Gets                          James L. Brooks       <- The Intern
+   + 11. Layer Cake                                  Matthew Vaughn        <- Leo
+   + 12. Bajrangi Bhaijaan                           Kabir Khan            <- Swades
+     13. Gandhi                                      Richard Attenborough  <- Lagaan: Once Upon a Time in 
+   + 14. Forrest Gump                                Robert Zemeckis       <- Good Will Hunting
+   + 15. United 93                                   Paul Greengrass       <- Sully
+     16. Cinderella Man                              Ron Howard            <- Air
+   + 17. Kill                                        Nikhil Nagesh Bhat    <- Sita Ramam
+   + 18. Amélie                                      Jean-Pierre Jeunet    <- La La Land
+   + 19. The Incredibles                             Brad Bird             <- The Amazing Spider-Man
+   + 20. Ghost                                       Jerry Zucker          <- Obsession
+
+===== meryl  (55 rated) =====
+
+  [old (bge-m3)]
+      1. Mystic River                                Clint Eastwood        <- Good Will Hunting
+      2. The Salvation                               Kristian Levring      <- Gangs of Wasseypur - Part 1
+      3. Philadelphia                                Jonathan Demme        <- Dallas Buyers Club
+      4. The Philadelphia Story                      George Cukor          <- The Devil Wears Prada 2
+      5. The Lord of the Rings: The Return of the K  Peter Jackson         <- Thor: Ragnarok
+      6. Saving Private Ryan                         Steven Spielberg      <- Inglourious Basterds
+      7. Mask                                        Peter Bogdanovich     <- Rockstar
+      8. Dog Day Afternoon                           Sidney Lumet          <- The Big Short
+      9. Outrage                                     Takeshi Kitano        <- Kill Bill: Vol. 1
+     10. Guess Who's Coming to Dinner                Stanley Kramer        <- Gentlemen Prefer Blondes
+     11. Babel                                       Alejandro G. Iñárrit  <- Casablanca
+     12. Secondhand Lions                            Tim McCanlies         <- Stand by Me
+     13. Obvious Child                               Gillian Robespierre   <- Juno
+     14. Bonnie and Clyde                            Arthur Penn           <- The Shawshank Redemption
+     15. Kalifornia                                  Dominic Sena          <- Se7en
+     16. Hell or High Water                          David Mackenzie       <- Django Unchained
+     17. Election                                    Alexander Payne       <- Dead Poets Society
+     18. The Death of Superman                       Jake Castorena        <- Guardians of the Galaxy Vol.
+     19. The Graduate                                Mike Nichols          <- Superbad
+     20. Day for Night                               François Truffaut     <- Whiplash
+
+  [qwen34b_blend50]
+   +  1. A Beautiful Mind                            Ron Howard            <- Good Will Hunting
+   +  2. The Villainess                              Jung Byung-gil        <- Kill Bill: Vol. 1
+   +  3. It Happened One Night                       Frank Capra           <- Gentlemen Prefer Blondes
+   +  4. Spider-Man: Into the Spider-Verse           Bob Persichetti       <- Guardians of the Galaxy Vol.
+   +  5. American Pie 2                              J.B. Rogers           <- The Kings of Summer
+   +  6. The Wizard of Lies                          Barry Levinson        <- The Big Short
+   +  7. 12 Years a Slave                            Steve McQueen         <- Django Unchained
+   +  8. The Discreet Charm of the Bourgeoisie       Luis Buñuel           <- The Menu
+   +  9. Cold War                                    Paweł Pawlikowski     <- Casablanca
+   + 10. How to Lose Friends & Alienate People       Robert B. Weide       <- The Devil Wears Prada 2
+   + 11. Dangerous Minds                             John N. Smith         <- Whiplash
+   + 12. Memories of Murder                          Bong Joon Ho          <- Se7en
+   + 13. Midnight Express                            Alan Parker           <- The Shawshank Redemption
+   + 14. The Theory of Everything                    James Marsh           <- Dallas Buyers Club
+   + 15. Boyhood                                     Richard Linklater     <- Kramer vs. Kramer
+   + 16. Edtv                                        Ron Howard            <- The Truman Show
+     17. Outrage                                     Takeshi Kitano        <- Gangs of Wasseypur - Part 1
+   + 18. Riding in Cars with Boys                    Penny Marshall        <- Juno
+   + 19. When Marnie Was There                       Hiromasa Yonebayashi  <- Donnie Darko
+   + 20. Wall Street                                 Oliver Stone          <- American Psycho
+
+  [bge_qwen_cat50]
+   +  1. A Beautiful Mind                            Ron Howard            <- Good Will Hunting
+      2. The Salvation                               Kristian Levring      <- Gangs of Wasseypur - Part 1
+   +  3. It Happened One Night                       Frank Capra           <- The Devil Wears Prada 2
+   +  4. Spider-Man: Into the Spider-Verse           Bob Persichetti       <- Guardians of the Galaxy Vol.
+   +  5. Breakfast at Tiffany's                      Blake Edwards         <- Gentlemen Prefer Blondes
+      6. Philadelphia                                Jonathan Demme        <- Dallas Buyers Club
+      7. Saving Private Ryan                         Steven Spielberg      <- Inglourious Basterds
+   +  8. Riding in Cars with Boys                    Penny Marshall        <- Juno
+   +  9. L.A. Confidential                           Curtis Hanson         <- Se7en
+   + 10. Mean Creek                                  Jacob Estes           <- Stand by Me
+   + 11. Wall Street                                 Oliver Stone          <- The Big Short
+   + 12. 12 Years a Slave                            Steve McQueen         <- Django Unchained
+   + 13. Betty Blue                                  Jean-Jacques Beineix  <- Rockstar
+   + 14. The Villainess                              Jung Byung-gil        <- Kill Bill: Vol. 1
+   + 15. Mrs. Doubtfire                              Chris Columbus        <- Kramer vs. Kramer
+   + 16. Papillon                                    Franklin J. Schaffne  <- The Shawshank Redemption
+   + 17. My Dinner with Andre                        Louis Malle           <- The Menu
+   + 18. Booksmart                                   Olivia Wilde          <- Superbad
+   + 19. The Beat That My Heart Skipped              Jacques Audiard       <- Whiplash
+   + 20. My Oxford Year                              Iain Morris           <- Dead Poets Society
+
+===== olivia  (58 rated) =====
+
+  [old (bge-m3)]
+      1. Over the Hedge                              Tim Johnson           <- Winnie the Pooh: Springtime 
+      2. When Harry Met Sally...                     Rob Reiner            <- Legally Blonde [SAVED]
+      3. The Road to El Dorado                       Bibo Bergeron         <- Coco
+      4. Guess Who's Coming to Dinner                Stanley Kramer        <- Wedding Season
+      5. Avengers: Age of Ultron                     Joss Whedon           <- Spider-Man: Homecoming
+      6. Morning Glory                               Roger Michell         <- The Devil Wears Prada 2
+      7. The Young Victoria                          Jean-Marc Vallée      <- A Christmas Prince: The Roya
+      8. Sleepless in Seattle                        Nora Ephron           <- Soul
+      9. Monsters University                         Dan Scanlon           <- Inside Out 2
+     10. Rush                                        Ron Howard            <- Cars 2
+     11. As Good as It Gets                          James L. Brooks       <- The Intern
+     12. Love, Rosie                                 Christian Ditter      <- The Princess Diaries [SAVED]
+     13. Little Miss Sunshine                        Jonathan Dayton       <- Zindagi Na Milegi Dobara
+     14. Dead Poets Society                          Peter Weir            <- Good Will Hunting
+     15. Frozen                                      Chris Buck            <- Tangled
+     16. Before We Go                                Chris Evans           <- Love at First Sight
+     17. Mr. & Mrs. Smith                            Doug Liman            <- Raazi [SAVED]
+     18. Thanks for Sharing                          Stuart Blumberg       <- How to Lose a Guy in 10 Days [SAVED]
+     19. Forever My Girl                             Bethany Ashton Wolf   <- Always Be My Maybe
+     20. 10 Things I Hate About You                  Gil Junger            <- Mean Girls [SAVED]
+
+  [qwen34b_blend50]
+   +  1. The Tigger Movie                            Jun Falkenstein       <- Winnie the Pooh: Springtime 
+   +  2. Mulan: Rise of a Warrior                    Jingle Ma             <- Raazi
+   +  3. Confessions of a Shopaholic                 P.J. Hogan            <- The Devil Wears Prada
+   +  4. About a Boy                                 Chris Weitz           <- Good Will Hunting
+   +  5. The Avengers                                Joss Whedon           <- Spider-Man: Far From Home
+   +  6. Dilwale Dulhania Le Jayenge                 Aditya Chopra         <- Wedding Season
+   +  7. Finding Nemo                                Andrew Stanton        <- Soul
+   +  8. Bridget Jones's Diary                       Sharon Maguire        <- Legally Blonde
+   +  9. Lilo & Stitch                               Dean DeBlois          <- Elio
+   + 10. Downton Abbey                               Michael Engler        <- A Christmas Prince: The Roya
+     11. Frozen                                      Chris Buck            <- Tangled
+   + 12. The Secret of My Success                    Herbert Ross          <- The Intern
+   + 13. Crossroads                                  Tamra Davis           <- Zindagi Na Milegi Dobara
+     14. When Harry Met Sally...                     Rob Reiner            <- How to Lose a Guy in 10 Days [SAVED]
+   + 15. Return to Me                                Bonnie Hunt           <- Always Be My Maybe
+   + 16. Penelope                                    Mark Palansky         <- 13 Going on 30
+   + 17. Turbo                                       David Soren           <- Cars 2
+   + 18. She's Out of My League                      Jim Field Smith       <- Love at First Sight
+   + 19. A Goofy Movie                               Kevin Lima            <- Hannah Montana: The Movie
+   + 20. Ferdinand                                   Carlos Saldanha       <- Inside Out 2
+
+  [bge_qwen_cat50]
+   +  1. Peter Rabbit 2: The Runaway                 Will Gluck            <- Winnie the Pooh: Springtime 
+      2. Morning Glory                               Roger Michell         <- The Devil Wears Prada 2
+   +  3. About a Boy                                 Chris Weitz           <- Good Will Hunting
+   +  4. Ad Vitam                                    Rodolphe Lauga        <- Raazi
+   +  5. The Avengers                                Joss Whedon           <- Spider-Man: Far From Home
+   +  6. Bridget Jones's Diary                       Sharon Maguire        <- 13 Going on 30
+   +  7. The Love Bug                                Robert Stevenson      <- Cars
+   +  8. Love Actually                               Richard Curtis        <- A Christmas Prince: The Roya
+      9. Guess Who's Coming to Dinner                Stanley Kramer        <- Wedding Season
+   + 10. An American Tail                            Don Bluth             <- Soul
+     11. As Good as It Gets                          James L. Brooks       <- The Intern
+   + 12. Next Gen                                    Kevin R. Adams        <- Inside Out 2
+     13. Little Miss Sunshine                        Jonathan Dayton       <- Zindagi Na Milegi Dobara
+   + 14. A Lot Like Love                             Nigel Cole            <- Always Be My Maybe
+     15. When Harry Met Sally...                     Rob Reiner            <- How to Lose a Guy in 10 Days [SAVED]
+   + 16. Say Anything...                             Cameron Crowe         <- Legally Blonde
+   + 17. Shrek 2                                     Andrew Adamson        <- Hotel Transylvania
+     18. Frozen                                      Chris Buck            <- The Princess Diaries
+   + 19. Man Up                                      Ben Palmer            <- Love at First Sight
+   + 20. The Lion King                               Roger Allers          <- Coco
+
+  they SAVED: When Harry Met Sally...; Love, Rosie; Mr. & Mrs. Smith; Thanks for Sharing; 10 Things I Hate About You
+  they REJECTED: Big; Four Weddings and a Funeral; Y Tu Mamá También; Definitely, Maybe

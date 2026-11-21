@@ -86,8 +86,9 @@ def _tool_search_user_ratings(state, query=None, top_k=8):
                             for r in sorted(ratings, key=lambda r: -r["rating"])],
                 "count": len(ratings)}
     b = _b(state)
-    q = embed_query(state, query)[0]
-    scored = sorted(((float(np.dot(q, b["emb"][r["corpus_index"]])), r) for r in ratings),
+    vecs = sr.text_vectors(b)
+    q = embed_query(state, query, sr.text_index(b))[0]
+    scored = sorted(((float(np.dot(q, vecs[r["corpus_index"]])), r) for r in ratings),
                     key=lambda x: -x[0])
     return {"query": query,
             "ratings": [{"title": r["matched_title"], "director": r.get("matched_director", ""),
@@ -168,8 +169,9 @@ def _tool_search_catalog_semantic(state, query, limit=15, min_year=None, max_yea
     lang = _lang_code(b, language)
     if language and lang is None:
         return {"results": [], "note": f"Unknown language '{language}'."}
-    q = embed_query(state, query)
-    sims, idxs = b["index"].search(q, 600 if lang else 400)
+    index = sr.text_index(b)
+    q = embed_query(state, query, index)
+    sims, idxs = index.search(q, 600 if lang else 400)
     skip = sr.excluded_positions(b, ratings, state.get("skipped"))
     people = sr.rated_people(b, ratings)
     results = []

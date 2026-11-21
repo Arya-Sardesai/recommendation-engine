@@ -1,0 +1,108 @@
+
+================================================================================================
+#7  more like The Ax
+================================================================================================
+type more_like   why ["(?<!i )(?<!i'd )(?<!would )(?<!i would )\\blike\\b"]
+read: titles ['The Ax']  people []  limits {}
+picks: ['How to Get Away with Murder', 'The Winter of Frankie Machine', 'The Nothing Man', 'American Psycho', 'Sweetpea', 'The Talented Mr Ripley']
+model calls 1   17.0s
+----------------------------------------
+**How to Get Away with Murder** (Rebecca Philipson, 2026) captures that same dark, calculated mindset—a chilling manual from someone who views murder as a craft, matching the methodical obsession at the heart of The Ax.
+
+**The Winter of Frankie Machine** (Don Winslow, 2006) brings dark humor and emotional complexity to a man dragged back into violence, echoing the tension between ordinary life and brutal necessity you found in The Ax.
+
+**The Nothing Man** (Catherine Ryan Howard, 2020) explores the psychological aftermath of a killer's work through a survivor's obsession, with that same mysterious, unsettling atmosphere.
+
+**American Psycho** (Bret Easton Ellis, 1991) is a modern classic that plunges into madness and violence with dark, often darkly funny precision, capturing the incomprehensible depths that The Ax probes.
+
+**Sweetpea** (C.J. Skuse, 2017) blends dark humor with the secret life of someone concealing violent impulses behind an ordinary facade, mirroring the tension between the mundane and the sinister.
+
+**The Talented Mr Ripley** (Patricia Highsmith, 1955) is a tense psychological thriller where charm and calculation mask a dangerous man, introducing a character whose extraordinary methods and adaptability create that same unsettling pull.
+
+================================================================================================
+#11  palaxe of illusion vibes
+================================================================================================
+type more_like   why ['\\bvibes?\\b']
+read: titles ['The Palace of Illusions']  people []  limits {}
+picks: ['The Silence of the Girls', 'Ithaca', 'The Song of Achilles', 'Lavinia', 'The Empress of Salt and Fortune', 'A Thousand Ships']
+model calls 1   9.3s
+----------------------------------------
+**The Silence of the Girls** (Pat Barker, 2018) brings an erased woman from Homer's epic into sharp focus—wry and watchful, she becomes the emotional, reflective heart of the Trojan War, much like how *The Palace of Illusions* reimagines its female protagonist.
+
+**Ithaca** (Claire North, 2022) shifts the epic's lens to the women left behind, capturing the tense emotional weight of absence and endurance as the women of Ithaca hold their world together.
+
+**The Song of Achilles** (Madeline Miller, 2011) retells Greek myth through intimate, tender connection, centering emotional depth and sacrifice in a way that won the Women's Prize for Fiction—a powerful reimagining of heroic legend.
+
+**Lavinia** (Ursula K. Le Guin, 2008) gives voice to a silent woman from Virgil's *Aeneid*, turning her into the moving center of her own story and empire-founding tale, earning the Locus Award for Best Fantasy Novel.
+
+**The Empress of Salt and Fortune** (Nghi Vo, 2020) channels myth-retelling through lush, emotionally layered storytelling about female power and anger, capturing that same urgent need to reclaim women's narratives.
+
+**A Thousand Ships** (Natalie Haynes, 2019) collects the overlooked women of the Trojan War, centering their emotional and adventurous lives—a dark, expansive reclaiming of myth from many female perspectives at once.
+
+================================================================================================
+#20  cozy fantasy with found family
+================================================================================================
+type mood   why ['cozy', 'family', 'fantasy', 'found family']
+read: titles []  people []  limits {}
+picks: ['Legends & Lattes', 'The Only Purple House in Town', 'House of Frank', 'The Very Secret Society of Irregular Witches', 'The House in the Cerulean Sea', 'A Fellowship of Librarians and Dragons']
+note: searched by meaning (Qwen3-Embedding-4B (8-bit, plain+tone query))
+note: request tags: family, cozy
+model calls 1   54.3s
+----------------------------------------
+**Legends & Lattes** (Travis Baldree, 2022) is a heartwarming slice-of-life fantasy that centers found families and fresh starts—exactly what you're looking for, with Nebula and Hugo nominations to match its charm.
+
+**The Only Purple House in Town** (Ann Aguirre, 2023) delivers cozy comfort as misfits become family within a magical home where healing unfolds in unexpected ways.
+
+**House of Frank** (Kay Synclaire, 2024) follows a grieving witch who finds warmth and connection through a whimsical cast of characters in a magical arboretum.
+
+**The Very Secret Society of Irregular Witches** (Sangu Mandanna, 2022) brings together witches learning to form bonds despite the isolation their magic demands—found family born from shared secrets and understanding.
+
+**The House in the Cerulean Sea** (TJ Klune, 2020) is a Locus-shortlisted gem about a solitary man who discovers an unconventional found family while caring for magical beings in an extraordinary house.
+
+**A Fellowship of Librarians and Dragons** (J. Penner, 2024) nestles into Adenashire's coziness as a people-pleasing dwarf builds genuine connection and found family through shared warmth and tea-spilling moments.
+
+================================================================================================
+#23  a memoir by a comedian
+================================================================================================
+type mood   why ['memoir']
+read: titles []  people []  limits {'form': 'nonfiction'}
+picks: ['Joyful Recollections of Trauma', "Born Standing Up: A Comic's Life", 'Based on a True Story', 'My Booky Wook', 'Yearbook', 'Perfect Sound Whatever']
+note: searched by meaning (Qwen3-Embedding-4B (8-bit, plain+tone query))
+note: request tags: memoir
+model calls 1   5.0s
+----------------------------------------
+**Joyful Recollections of Trauma** (Paul Scheer, 2024) is a candid memoir-in-essays where this award-winning comedian processes childhood trauma with humor and honesty.
+
+**Born Standing Up: A Comic's Life** (Steve Martin, 2007) is Steve Martin's acclaimed account of building his comedy career—a riveting look at a life devoted to the craft.
+
+**Based on a True Story** (Norm Macdonald, 2016) captures the legendary comedian's wild, hilarious voice as he recounts his life as actor, gambler, and raconteur.
+
+**My Booky Wook** (Russell Brand, 2007) is the unexpurgated, funny life story of the controversial comedian told directly in his own irreverent voice.
+
+**Yearbook** (Seth Rogen, 2021) is a collection of personal essays where this producer and writer shares funny stories from his life and career.
+
+**Perfect Sound Whatever** (James Acaster, 2019) is a hilarious and heartwarming memoir from the cult comedian, blending humor with genuine emotional depth.
+
+================================================================================================
+#48  I liked Gangs of Wasseypur, any books with that energy?
+================================================================================================
+type cross_tab   why ['film title, no book title: Gangs of Wasseypur - Part 1']
+read: titles []  people []  limits {}
+picks: ['Sacred Games: A Novel', 'Past Crimes', 'Gilded Needles', 'The First Rule', 'Red Knife', 'Age of Vice']
+note: searched the books with the film's description (Qwen3-Embedding-4B (8-bit, plain+tone query))
+note: the website's film-vector strip would give: nothing
+model calls 1   45.2s
+----------------------------------------
+**Sacred Games: A Novel** (Vikram A. Chandra, 2006) captures that sprawling Mumbai underworld intensity, following a police officer drawn into the criminal networks that define the city's power struggles.
+
+**Past Crimes** (Glen Erik Hamilton, 2015) pulls you into the same revenge-driven narrative as the film, with an Army Ranger hunting through criminal territory to avenge his grandfather's shooting.
+
+**Gilded Needles** (Michael McDowell, 1980) delivers the multigenerational crime saga you're after, tracking how Lena Shanks builds herself into the center of a New York criminal empire.
+
+**The First Rule** (Robert Crais, 2010) channels that relentless vengeance energy, with Joe Pike pursuing payback across a world of dangerous loyalties and betrayals.
+
+**Red Knife** (William Kent Krueger, 2008) brings gang warfare into sharp focus as private investigator Cork O'Connor gets caught between rival factions tearing through his community.
+
+**Age of Vice** (Deepti Kapoor, 2023) mirrors the film's world most directly—Delhi's criminal elite tangled in family bonds and power plays, where money and violence intertwine across generations.
+
+5 requests, 0 routed differently from the file, 5 model calls

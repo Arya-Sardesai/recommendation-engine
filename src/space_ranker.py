@@ -17,11 +17,28 @@ This module removes the copy instead of refreshing it:
     reused with _dl() pointed at data/processed instead of the Hub, so the
     agent reads exactly the files the B_/M_/T_ constants name.
   * The arguments each Space tab passes to its ranker are read out of app.py's
-    call site (see _space_call), so if the Books tab starts passing
+    call site (see _find_call), so if the Books tab starts passing
     tag_idf=1.0, the agent passes it too on its next start.
 
 Change app.py and the agent follows. Nothing in here has to be kept in sync by
 hand.
+
+NOVEMBER CATCH-UP (Nov 19)
+  * app.py now calls every ranker through _rec_cached(slot, fn, *args, **kw).
+    The old call-site reader only looked for direct calls, found none, and the
+    agents had been ranking with NO arguments since the memo went in (no tags,
+    no skips, no awards, n=20 default only). _find_call reads through the
+    wrapper and refuses to guess if two call sites for one ranker disagree.
+  * Books moved to Qwen3-Embedding-4B vectors. A BGE-M3 text query or a
+    BGE-M3 film vector cannot search them. text_index() returns the BGE-M3
+    book index (B_XM_FAISS), which is what the Space's "From your films" strip
+    searches, and what the agents' free-text search must use.
+  * Book pins: rank() passes the Space's native pin= instead of the
+    "other likes at 3 stars" workaround (kept for films and TV, which have no
+    pins). The user's saved pins come from the exported profile.
+  * Book awards are loaded and passed, as the Books tab does.
+  * TV ranks on season averages where the user rated seasons (the TV tab's
+    tv_effective_ratings()); see effective_tv_ratings().
 
 Paths: app.py is expected at ../hf-space/app.py next to this repo; set
 SPACE_APP_PY to override. Data is read from data/processed; set
@@ -56,6 +73,7 @@ _SPEC = {
     "book": {
         "corpus": "load_books_corpus", "index": "load_books_index",
         "tags": "load_books_tags", "search_index": "build_book_search_index",
+        "awards": "load_book_awards",
         "search": "search_books", "rank": "recommend_books",
         "id_col": "book_id", "title_col": "title", "year_col": "publication_year",
         "people_col": "primary_author", "pop_col": "ratings_count",
@@ -86,7 +104,11 @@ _SPEC = {
 
 # Call-site arguments that are expressions in app.py (session state, loaded
 # frames) rather than literals. The agent supplies its own equivalent.
-_DYNAMIC_ARGS = {"tags_df", "skip_ids", "forms", "awards"}
+_DYNAMIC_ARGS = {"tags_df", "skip_ids", "forms", "awards", "pin"}
+
+# Wrappers app.py puts around a ranker call: name -> position of the ranker
+# among the wrapper's positional arguments. _rec_cached(slot, fn, *args, **kw).
+_WRAPPERS = {"_rec_cached": 1}
 
 _NS = None
 _BUNDLES = {}
@@ -109,6 +131,21 @@ def space_ns():
                  "_drop_stale_indices", "_normalize", "lang_label", "network_label",
                  "clean_genres", "_book_genre_allow", "_creator_names"}
         ns = load_ranker(APP_PY, require=tuple(sorted(need)), verbose=False)
+        # ranker_loader puts faiss=None in the namespace when the import fails
+        # (the evals that never touch an index still run). Every index loader
+        # here needs it, and without this check the failure surfaces much
+        # later as "'NoneType' object has no attribute 'read_index'", which
+        # hides the real cause. Re-import to show the actual error.
+        if ns.get("faiss") is None:
+            try:
+                import faiss  # noqa: F401
+                ns["faiss"] = faiss
+            except Exception as e:
+                raise ImportError(
+                    f"faiss does not import in this Python ({sys.executable}): "
+                    f"{type(e).__name__}: {e}. Run: python -c \"import faiss\" to see "
+                    f"the full error. If it mentions numpy, a recent install probably "
+                    f"upgraded numpy past what this faiss-cpu build supports.") from e
         # The Space downloads from the Hub; locally the same filenames sit in
         # data/processed. Every loader calls _dl(), so this one line is the
         # whole redirect.
@@ -117,43 +154,78 @@ def space_ns():
     return _NS
 
 
-def _space_call(kind):
-    """The keyword arguments the Space's main tab passes to its ranker.
+def _find_call(fn_name):
+    """How app.py calls `fn_name` on its main tab.
 
-    Returns (literal_kwargs, keyword_names, problems). Literal values (n=20,
-    tag_idf=1.0, ...) are copied as-is. Expressions the agent cannot copy are
-    fine when they are in _DYNAMIC_ARGS and reported as problems otherwise.
-    The genre-tab pool call (flat_ranking=True) is skipped: that is a
-    different list.
+    Reads direct calls (fn(...)) and wrapped ones (_rec_cached(slot, fn, ...)).
+    Calls with flat_ranking (the genre-tab pools) are a different list and are
+    skipped. If the remaining call sites disagree, that is reported rather than
+    one of them being picked silently.
+
+    Returns {"literal", "keywords", "problems", "ratings_expr", "line"}:
+    literal values (n=20, kind="movie") are copied as-is; expressions are fine
+    when they are in _DYNAMIC_ARGS and reported as problems otherwise.
+    ratings_expr is the source text of the ratings argument, e.g.
+    "tv_effective_ratings()", so a test can see what the tab feeds the ranker.
     """
-    name = _SPEC[kind]["rank"]
     tree = ast.parse(APP_PY.read_text(encoding="utf-8"))
-    found = None
+    sites = []
     for node in ast.walk(tree):
-        if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
-                and node.func.id == name
-                and "flat_ranking" not in {k.arg for k in node.keywords}):
-            found = node
-            break
-    if found is None:
-        return {}, set(), [f"no call to {name}() found in app.py"]
-    literal, keywords, problems = {}, set(), []
+        if not isinstance(node, ast.Call) or not isinstance(node.func, ast.Name):
+            continue
+        if node.func.id == fn_name:
+            args = node.args
+        elif node.func.id in _WRAPPERS:
+            i = _WRAPPERS[node.func.id]
+            if not (len(node.args) > i and isinstance(node.args[i], ast.Name)
+                    and node.args[i].id == fn_name):
+                continue
+            args = node.args[i + 1:]
+        else:
+            continue
+        if "flat_ranking" in {k.arg for k in node.keywords}:
+            continue
+        sites.append((node.lineno, node, args))
+
+    out = {"literal": {}, "keywords": set(), "problems": [], "ratings_expr": "", "line": None}
+    if not sites:
+        out["problems"].append(f"no call to {fn_name}() found in app.py")
+        return out
+    sites.sort(key=lambda s: s[0])
+
+    def sig(node, args):
+        return (ast.dump(args[0]) if args else "",
+                tuple(sorted((k.arg or "**", ast.dump(k.value)) for k in node.keywords)))
+
+    if len({sig(n, a) for _, n, a in sites}) > 1:
+        lines = ", ".join(str(ln) for ln, _, _ in sites)
+        out["problems"].append(
+            f"{fn_name}() is called with different arguments at lines {lines}; "
+            f"the agent can't tell which one is the main tab")
+
+    line, found, args = sites[0]
+    out["line"] = line
+    out["ratings_expr"] = ast.unparse(args[0]) if args else ""
     for k in found.keywords:
         if k.arg is None:
-            problems.append("**kwargs at the call site")
+            out["problems"].append("**kwargs at the call site")
             continue
-        keywords.add(k.arg)
+        out["keywords"].add(k.arg)
         try:
-            literal[k.arg] = ast.literal_eval(k.value)
+            out["literal"][k.arg] = ast.literal_eval(k.value)
         except (ValueError, SyntaxError, TypeError):
             if k.arg not in _DYNAMIC_ARGS:
-                problems.append(f"{k.arg}=<expression the agent cannot copy>")
-    return literal, keywords, problems
+                out["problems"].append(f"{k.arg}=<expression the agent cannot copy>")
+    return out
 
 
 def _defaults(fn):
     return {k: p.default for k, p in inspect.signature(fn).parameters.items()
             if p.default is not inspect.Parameter.empty}
+
+
+def _accepts(fn, name):
+    return name in inspect.signature(fn).parameters
 
 
 def _num(df, col):
@@ -225,8 +297,8 @@ def load(kind):
     index = ns[spec["index"]]()
     tags = ns[spec["tags"]]()                      # None if missing, as on the Space
     forms = ns["load_books_forms"]() if kind == "book" else {}
-    # Award summaries (films/TV). Optional: an older app.py has no loader, and
-    # a missing file loads as {} -- the Space treats it the same way.
+    # Award summaries. Optional: an older app.py has no loader, and a missing
+    # file loads as {} -- the Space treats it the same way.
     _aw = ns.get(spec.get("awards") or "")
     awards = _aw() if callable(_aw) else {}
 
@@ -242,14 +314,15 @@ def load(kind):
             f"{kind}: row counts disagree {rows}. Parquet rows must equal .npy "
             f"rows and index.ntotal; refusing to rank against misaligned vectors.")
 
-    literal, keywords, problems = _space_call(kind)
+    call = _find_call(spec["rank"])
     b = {
         "kind": kind, "spec": spec, "ns": ns, "df": df, "index": index,
         "emb": ns["IndexVectors"](index), "tags": tags, "forms": forms or {},
         "awards": awards or {},
         "files": {k: p.name for k, p in files.items()}, "rows": rows,
-        "call_literal": literal, "call_keywords": keywords,
-        "call_problems": problems,
+        "call_literal": call["literal"], "call_keywords": call["keywords"],
+        "call_problems": call["problems"], "call_ratings_expr": call["ratings_expr"],
+        "call_line": call["line"],
     }
     b["search_idx"] = ns[spec["search_index"]](df)
     b["pos_by_id"] = {str(v): i for i, v in enumerate(df[spec["id_col"]])}
@@ -257,6 +330,64 @@ def load(kind):
     b["title_norms"] = frozenset(t for t in (norm_title(x) for x in df[spec["title_col"]]) if t)
     _BUNDLES[kind] = b
     return b
+
+
+# ---------------------------------------------------------------------------
+# The index a BGE-M3 vector can search
+# ---------------------------------------------------------------------------
+def text_index(bundle):
+    """The FAISS index for this kind in BGE-M3 space.
+
+    The agents encode free text with BGE-M3 (agent_common.embed_query). Films
+    and TV are BGE-M3, so that is their main index. Books moved to
+    Qwen3-Embedding-4B on Nov 11; the Space keeps the BGE-M3 book index as
+    B_XM_FAISS for "From your films", and the same file serves free-text
+    search here. Searching the Qwen index with a BGE-M3 query is not an error
+    if the dimensions happen to match -- it just returns noise.
+
+    Loaded lazily (only when a text search or the films strip runs) and
+    checked against the alignment law like everything else.
+    """
+    if "text_index" in bundle:
+        return bundle["text_index"]
+    ns, idx, name = bundle["ns"], bundle["index"], bundle["files"].get("FAISS")
+    if bundle["kind"] == "book" and ns.get("B_XM_FAISS") and ns.get("B_XM_FAISS") != ns.get("B_FAISS"):
+        name = ns["B_XM_FAISS"]
+        path = PROCESSED_DIR / name
+        if not path.exists():
+            raise FileNotFoundError(
+                f"{path} is missing. app.py names it as B_XM_FAISS (the BGE-M3 book "
+                f"index for 'From your films' and free-text search); download it "
+                f"from the data repo.")
+        idx = ns["load_books_xm_index"]()
+    if int(idx.ntotal) != len(bundle["df"]):
+        raise RuntimeError(
+            f"{bundle['kind']}: {name} has {int(idx.ntotal):,} vectors but the corpus has "
+            f"{len(bundle['df']):,} rows; refusing to search misaligned vectors.")
+    bundle["text_index"] = idx
+    bundle["text_index_file"] = name
+    bundle["text_vectors"] = ns["IndexVectors"](idx)
+    return idx
+
+
+def text_vectors(bundle):
+    """Row vectors of text_index(), for comparing a query with rated items."""
+    text_index(bundle)
+    return bundle["text_vectors"]
+
+
+def check_query_dim(index, q):
+    """Fail loudly when a query vector cannot belong to the index's space.
+
+    Same dimension does not prove the same model, but a different one proves
+    a different model -- which is what the film switch to bge_qwen_cat50 will
+    do to free-text film search unless the query encoder changes with it."""
+    d = int(q.shape[-1])
+    if d != int(index.d):
+        raise RuntimeError(
+            f"The query encoder gives {d}-d vectors but this index holds {int(index.d)}-d "
+            f"vectors, so it was embedded with a different model. Free-text search "
+            f"needs a matching query encoder (agent_common.get_query_embedder).")
 
 
 # ---------------------------------------------------------------------------
@@ -275,6 +406,48 @@ def read_profile(raw, kind):
         raise ValueError("not a profile exported from the website")
     spec = _SPEC[kind]
     return list(d.get(spec["ratings_key"]) or []), list(d.get(spec["skipped_key"]) or [])
+
+
+def read_profile_extras(raw):
+    """The parts of an exported profile that are not one kind's ratings:
+    book pins, TV season progress (season ratings live there) and the film
+    ratings the Books agent needs for "From your films". Empty when absent."""
+    out = {"book_pins": [], "tv_progress": [], "movie_ratings": []}
+    try:
+        data = json.loads(raw)
+    except Exception:
+        return out
+    d = data.get("data") if isinstance(data, dict) else None
+    if not isinstance(d, dict):
+        return out
+    out["book_pins"] = [str(x) for x in (d.get("book_pins") or [])
+                        if isinstance(x, (str, int)) and not isinstance(x, bool)]
+    out["tv_progress"] = [p for p in (d.get("tv_progress") or []) if isinstance(p, dict)]
+    out["movie_ratings"] = [r for r in (d.get("movie_ratings") or []) if isinstance(r, dict)]
+    return out
+
+
+def effective_tv_ratings(ratings, progress):
+    """TV ratings as the TV tab ranks them (app.py tv_effective_ratings):
+    a show with any season rated counts as the average of its rated seasons.
+    Copies; the shown rating is kept as overall_rating."""
+    prog = {}
+    for p in progress or []:
+        try:
+            prog[int(p["tv_id"])] = p
+        except (KeyError, TypeError, ValueError):
+            continue
+    out = []
+    for r in ratings:
+        try:
+            p = prog.get(int(r.get("tv_id")))
+        except (TypeError, ValueError):
+            p = None
+        vals = [float(v) for v in ((p or {}).get("season_ratings") or {}).values() if v]
+        if vals:
+            r = dict(r, overall_rating=r.get("rating"), rating=round(sum(vals) / len(vals), 2))
+        out.append(r)
+    return out
 
 
 def normalize_ratings(bundle, ratings):
@@ -406,48 +579,127 @@ def shares_people(bundle, pos, people):
 
 
 # ---------------------------------------------------------------------------
+# Pins (books only)
+# ---------------------------------------------------------------------------
+def can_pin(bundle):
+    """True when this kind's ranker takes pin= (recommend_books since Nov 10)."""
+    return bundle["kind"] == "book" and _accepts(bundle["ns"][bundle["spec"]["rank"]], "pin")
+
+
+def max_pins(bundle):
+    return int(bundle["ns"].get("BOOK_MAX_PINS", 5))
+
+
+def _like_threshold(bundle):
+    return float(_defaults(bundle["ns"][bundle["spec"]["rank"]]).get("like_threshold", 3.5))
+
+
+def valid_pins(bundle, ratings, pins):
+    """Saved pins still usable as anchors, as app.py's _book_pins() keeps them:
+    rated at the like threshold or above, in the order placed, at most
+    BOOK_MAX_PINS. A stale pin is ignored, not deleted."""
+    if not pins or not can_pin(bundle):
+        return []
+    idk, like = bundle["spec"]["rating_id"], _like_threshold(bundle)
+    liked = {str(r.get(idk)) for r in ratings if float(r.get("rating") or 0) >= like}
+    return [str(p) for p in pins if str(p) in liked][:max_pins(bundle)]
+
+
+# ---------------------------------------------------------------------------
 # Ranking
 # ---------------------------------------------------------------------------
-def rank(bundle, ratings, skipped=None, n=None, anchor_positions=None):
+def rank(bundle, ratings, skipped=None, n=None, anchor_positions=None, pins=None, overrides=None):
     """The Space's ranker, called the way the Space's tab calls it.
 
-    With no anchors this returns exactly the website's list for the profile.
+    With no anchors this returns exactly the website's list for the profile
+    (books: with the user's saved pins, as the Books tab passes them).
 
-    anchor_positions steers the same ranker toward particular titles. Liked
-    ratings that are NOT anchors are passed at the neutral score for this call
-    only: a neutral rating still counts as read and still excludes its
-    author, but stops pulling the list toward itself. Dislikes are untouched.
-    An anchor the user never rated is added as a 4-star rating.
+    anchor_positions steers the same ranker toward particular titles:
+      * Books: the anchors become the pins (pin=, at most BOOK_MAX_PINS), which
+        is the website's "Focus on". Pinned books take the first turns in the
+        round-robin, so their picks lead; the rest of the profile still counts
+        in full. Saved pins are replaced by the anchors for that call.
+      * Films and TV (no pins yet): liked ratings that are NOT anchors are
+        passed at the neutral score for this call only. A neutral rating still
+        counts as seen and still excludes its director/creator, but stops
+        pulling the list toward itself. Dislikes are untouched.
+    Either way, an anchor the user rated below 4 is raised to 4 for the call,
+    and an anchor the user never rated is added as a 4-star rating.
+
+    overrides: extra ranker arguments for this call only, e.g. per_anchor_cap
+    for the agent's "more like X" (the website keeps its default). Arguments
+    the ranker doesn't take are ignored.
 
     Returns (recs DataFrame, taste-signature Series or None).
     """
     ns, spec = bundle["ns"], bundle["spec"]
     fn = ns[spec["rank"]]
     ratings = [dict(r) for r in ratings]
+    pinning = can_pin(bundle)
+    pin_ids = valid_pins(bundle, ratings, pins) if pinning else []
 
     if anchor_positions:
         d = _defaults(fn)
         like, neutral = float(d.get("like_threshold", 3.5)), float(d.get("neutral", 3.0))
-        anchors = {int(p) for p in anchor_positions}
+        anchors = list(dict.fromkeys(int(p) for p in anchor_positions))
         have = set()
         for r in ratings:
             ci = int(r["corpus_index"])
             if ci in anchors:
                 r["rating"] = max(float(r["rating"]), 4.0)
                 have.add(ci)
-            elif float(r["rating"]) >= like:
+            elif not pinning and float(r["rating"]) >= like:
                 r["rating"] = neutral
-        ratings += [catalogue_rating(bundle, p, 4.0) for p in sorted(anchors - have)]
+        ratings += [catalogue_rating(bundle, p, 4.0) for p in anchors if p not in have]
+        if pinning:
+            idc = spec["id_col"]
+            pin_ids = [str(bundle["df"].iloc[p][idc]) for p in anchors][:max_pins(bundle)]
 
     kwargs = dict(bundle["call_literal"])
     dynamic = {"tags_df": bundle["tags"], "skip_ids": list(skipped or []),
-               "forms": bundle["forms"], "awards": bundle.get("awards") or {}}
+               "forms": bundle["forms"], "awards": bundle.get("awards") or {},
+               "pin": pin_ids or None}
     for k in bundle["call_keywords"]:
         if k in dynamic:
             kwargs[k] = dynamic[k]
+    if pinning and pin_ids:
+        kwargs["pin"] = pin_ids          # anchors pin even if the tab passed none
     if n is not None:
         kwargs["n"] = int(n)
+    for k, v in (overrides or {}).items():
+        if _accepts(fn, k):
+            kwargs[k] = v
     return fn(ratings, bundle["df"], bundle["emb"], bundle["index"], **kwargs)
+
+
+def books_from_films(book_bundle, film_ratings, skipped=None):
+    """The Books tab's "From your films" strip: recommend_books_from_watching
+    with the user's film ratings, the film vectors, and the BGE-M3 book index
+    (text_index), called with the arguments app.py passes.
+
+    Loads the film bundle on first use (a minute, once per process).
+    Returns (recs DataFrame, normalized film ratings, note).
+    """
+    ns = book_bundle["ns"]
+    fn = ns.get("recommend_books_from_watching")
+    if not callable(fn):
+        raise RuntimeError("app.py has no recommend_books_from_watching")
+    mb = load("movie")
+    films, note = normalize_ratings(mb, film_ratings)
+    xm = text_index(book_bundle)
+    if int(xm.d) != int(mb["index"].d):
+        raise RuntimeError(
+            f"film vectors are {int(mb['index'].d)}-d but the book index "
+            f"{book_bundle.get('text_index_file')} is {int(xm.d)}-d: different "
+            f"models, so the strip would be noise.")
+    call = _find_call("recommend_books_from_watching")
+    if call["problems"]:
+        raise RuntimeError("; ".join(call["problems"]))
+    kwargs = dict(call["literal"])
+    if "skip_ids" in call["keywords"]:
+        kwargs["skip_ids"] = list(skipped or [])
+    recs = fn(films, mb["df"], mb["emb"], book_bundle["df"], ns["IndexVectors"](xm), xm, **kwargs)
+    return recs, films, note
 
 
 # ---------------------------------------------------------------------------
@@ -561,14 +813,22 @@ def tag_search(bundle, pos_tags, neg_tags, skip_positions, keep=None, limit=15):
 # ---------------------------------------------------------------------------
 # Small helpers
 # ---------------------------------------------------------------------------
-def award_note(bundle, tmdb_id):
-    """The award summary the Space's trophy tooltip shows, or None."""
+def award_note(bundle, item_id):
+    """The award summary the Space's trophy tooltip shows, or None.
+    Uses app.py's _award_lookup (int key, then str) so book ids that are not
+    numbers (Google-only books) resolve the same way they do on the site."""
     aw = bundle.get("awards") or {}
-    try:
-        a = aw.get(int(tmdb_id))
-    except (TypeError, ValueError):
+    if not aw or item_id is None:
         return None
-    return a["tip"] if a else None
+    look = bundle["ns"].get("_award_lookup")
+    if callable(look):
+        a = look(aw, item_id)
+    else:
+        try:
+            a = aw.get(int(item_id))
+        except (TypeError, ValueError):
+            a = aw.get(str(item_id))
+    return a.get("tip") if a else None
 
 
 def norm_title(s):

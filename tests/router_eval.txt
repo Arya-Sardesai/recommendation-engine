@@ -1,0 +1,58 @@
+﻿catalogues loaded in 89s
+router: hybrid   requests: 57   4.25 ms per request
+
+1. ACCURACY  55/57 = 96%   unsure: 1 (2%)
+   open          6/6   ######
+   more_like     9/10  #########.
+   mood         10/10  ##########
+   filtered      7/7   #######
+   explain       6/6   ######
+   compare       5/5   #####
+   cross_tab     6/7   ######.
+   unsupported   6/6   ######
+
+2. CONFUSION (rows = expected, columns = routed)
+                  open   more   mood   filt   expl   comp  cross  unsup      ?
+   open              6      .      .      .      .      .      .      .      .
+   more_like         .      9      .      .      .      .      1      .      .
+   mood              .      .     10      .      .      .      .      .      .
+   filtered          .      .      .      7      .      .      .      .      .
+   explain           .      .      .      .      6      .      .      .      .
+   compare           .      .      .      .      .      5      .      .      .
+   cross_tab         .      .      .      .      .      .      6      .      1
+   unsupported       .      .      .      .      .      .      .      6      .
+
+3. MISSES
+   #13  more agatha cristie please                           want more_like   got cross_tab   [film title, no book title: Agatha Christie: 100 Years of Poi]
+   #51  lapata ladies but as a book                          want cross_tab   got unsure      []
+
+4. CONSTRAINTS (parse_constraints, exact match; requests with none expected must parse none)
+   57/57 exact
+
+5. TITLES AND AUTHORS, for the types that use them (more_like, explain, compare; film titles for cross_tab)
+   (book catalogue, 55 rated books win ties; matcher: rapidfuzz)
+   ok #7   more like The Ax                             -> titles ['The Ax']
+   ok #8   something similar to piranesi                -> titles ['Piranesi']
+   ok #9   books like the silent patint                 -> titles ['The Silent Patient']
+   ok #10  I loved The Palace of Illusions, give me mor -> titles ['The Palace of Illusions']
+   ok #11  palaxe of illusion vibes                     -> titles ['The Palace of Illusions']
+   ok #12  if i liked god of small thi fs what else wou -> titles ['The God of Small Things']
+   ok #13  more agatha cristie please                   -> titles []  people ['Agatha Christie']
+   ok #14  books in the vein of Kitchen Confidential    -> titles ['Kitchen Confidential: Adventures in the Culinary Underbelly']
+   ok #15  Philospher's stone but for adults            -> titles ["Harry Potter and the Philosopher's Stone"]
+   ok #16  like How to Kidnap the Rich and The Ax       -> titles ['How to Kidnap the Rich', 'The Ax']
+   ok #34  why did you recommend Tomb of Sand?          -> titles ['Tomb of Sand']
+   ok #35  why is The Nothing Man on my list            -> titles ['The Nothing Man']
+   ok #36  what made you pick how to get away with murd -> titles ['How to Get Away with Murder']
+   ok #38  how is The Winter of Frankie Machine connect -> titles ['The Winter of Frankie Machine']
+   ok #40  Tomb of Sand or The Nothing Man, which first -> titles ['Tomb of Sand', 'The Nothing Man']
+   ok #41  should I read Maximum City or Sacred Games   -> titles ['Maximum City', 'Sacred Games: A Novel']
+   ok #42  piranesi vs jonathan strange                 -> titles ['Piranesi', 'Jonathan Strange & Mr Norrell']
+   ok #43  which is better for me, The Sea or The White -> titles ['The Sea', 'The White Book']
+   ok #44  Legends & Lattes or The House in the Cerulea -> titles ['Legends & Lattes', 'The House in the Cerulean Sea']
+   ok #47  books like Zindagi Na Milegi Dobara          -> titles []   films ['Zindagi Na Milegi Dobara']
+   ok #48  I liked Gangs of Wasseypur, any books with t -> titles []   films ['Gangs of Wasseypur - Part 1']
+   ok #50  dil dhadakne fo type books                   -> titles []   films ['Dil Dhadakne Do']
+   !! #51  lapata ladies but as a book                  -> titles []   films []  <- MISSED
+
+   found 28/29 expected names; 0 unexpected title(s); slowest request 39 ms

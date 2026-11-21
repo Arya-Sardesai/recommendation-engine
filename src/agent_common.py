@@ -35,8 +35,126 @@ MODEL = "claude-haiku-4-5-20251001"
 
 
 # ---------------------------------------------------------------------------
-# Query encoder (BGE-M3, the model every corpus was embedded with)
+# Query encoder (BGE-M3)
 # ---------------------------------------------------------------------------
+# Films and TV are embedded with BGE-M3. Books moved to Qwen3-Embedding-4B on
+# Nov 11, so a BGE-M3 query must NOT search the main book index: the agents
+# search space_ranker.text_index(bundle) instead, which for books is the
+# BGE-M3 book index the Space keeps for "From your films" (B_XM_FAISS).
+# space_ranker.check_query_dim guards the day films move off BGE-M3.
+# ---------------------------------------------------------------------------
+# Book query encoder (Qwen3-Embedding-4B, matching the live book vectors)
+# ---------------------------------------------------------------------------
+# The live book vectors are blend_embeddings.py's
+#     normalise(0.5 * plain + 0.5 * tone)   (Qwen3-Embedding-4B, 8-bit, cut to 1,024)
+# tests/compare_book_queries.py (Nov 19, 12 requests on Arya's profile) found a
+# query built the same way -- a retrieval-instruction query averaged with the
+# request encoded under the books' own TONE_TASK -- clearly better than BGE-M3
+# on ~10 of 12 requests. So books use it when the model can load, and fall
+# back to BGE-M3 on the BGE-M3 book index when it can't (no GPU, no
+# bitsandbytes, Smart App Control). REC_BOOK_QUERY_ENCODER=bge forces the
+# fallback; the reason for any fallback is kept in state["_book_encoder"].
+RETRIEVAL_TASK = ("Given a reader's description of the book they want to read next, "
+                  "retrieve books that match it")
+QWEN_BOOK_MODEL = "Qwen/Qwen3-Embedding-4B"
+QWEN_TONE_WEIGHT = 0.5                    # the blend's w; keep in step with B_EMB
+
+
+def _pipeline_dir():
+    return sr.REPO_ROOT / "notebooks" / "pipeline"
+
+
+def _load_qwen(state):
+    """(model, tone_task) or raises. The loader and TONE_TASK are imported
+    from embed_books_alt.py, the script that built the book vectors, so the
+    query side cannot drift from the document side."""
+    import sys
+    p = str(_pipeline_dir())
+    if p not in sys.path:
+        sys.path.insert(0, p)
+    from embed_books_alt import TONE_TASK, load_model
+    import torch
+    if not torch.cuda.is_available():
+        raise RuntimeError("no CUDA GPU visible (the 8-bit model needs one)")
+    with _quiet():
+        model = load_model(QWEN_BOOK_MODEL, "8bit", 512)
+    return model, TONE_TASK
+
+
+class _quiet:
+    """bitsandbytes prints 'MatMul8bitLt: inputs will be cast...' on every
+    batch; silence it (and other library warnings) around model calls."""
+    def __enter__(self):
+        import logging
+        import warnings
+        self._w = warnings.catch_warnings()
+        self._w.__enter__()
+        warnings.simplefilter("ignore")
+        logging.disable(logging.WARNING)
+
+    def __exit__(self, *exc):
+        import logging
+        logging.disable(logging.NOTSET)
+        self._w.__exit__(*exc)
+        return False
+
+
+def book_encoder(state, bundle):
+    """Which encoder book text search uses, loading it on first call.
+    Returns state["_book_encoder"] = {"name", "index", "vectors", "note"}."""
+    if "_book_encoder" in state:
+        return state["_book_encoder"]
+    import os
+    want = os.environ.get("REC_BOOK_QUERY_ENCODER", "qwen").strip().lower()
+    ranker_index = bundle["index"]
+    note = ""
+    if want == "qwen":
+        if sr.text_index(bundle) is ranker_index:
+            note = "the ranker's book index is BGE-M3, so BGE-M3 queries already match it"
+        else:
+            try:
+                model, tone_task = _load_qwen(state)
+                state["_qwen"] = (model, tone_task)
+                state["_book_encoder"] = {
+                    "name": "Qwen3-Embedding-4B (8-bit, plain+tone query)",
+                    "index": ranker_index, "vectors": bundle["emb"], "note": ""}
+                print(f"  [book search] using {state['_book_encoder']['name']}")
+                return state["_book_encoder"]
+            except Exception as e:
+                note = f"Qwen unavailable ({type(e).__name__}: {str(e)[:160]})"
+    else:
+        note = "REC_BOOK_QUERY_ENCODER=bge"
+    state["_book_encoder"] = {"name": "BGE-M3", "index": sr.text_index(bundle),
+                              "vectors": sr.text_vectors(bundle), "note": note}
+    print(f"  [book search] using BGE-M3 on {bundle.get('text_index_file')}"
+          + (f" -- {note}" if note else ""))
+    return state["_book_encoder"]
+
+
+def embed_book_query(state, bundle, text):
+    """(query vector (1, d), index to search, row vectors, encoder name)."""
+    enc = book_encoder(state, bundle)
+    if "_qwen" in state and enc["index"] is bundle["index"]:
+        import numpy as np
+        model, tone_task = state["_qwen"]
+        dim = int(enc["index"].d)
+
+        def one(prompt):
+            with _quiet():
+                v = model.encode([text], prompt=prompt, convert_to_numpy=True,
+                                 normalize_embeddings=False)
+            v = np.asarray(v, dtype="float32")[:, :dim]
+            return v / np.linalg.norm(v, axis=1, keepdims=True)
+
+        q = ((1 - QWEN_TONE_WEIGHT) * one(f"Instruct: {RETRIEVAL_TASK}\nQuery:")
+             + QWEN_TONE_WEIGHT * one(f"Instruct: {tone_task}\nQuery:"))
+        q /= np.linalg.norm(q, axis=1, keepdims=True)
+        sr.check_query_dim(enc["index"], q)
+        return q.astype("float32"), enc["index"], enc["vectors"], enc["name"]
+    q = embed_query(state, text, enc["index"])
+    return q, enc["index"], enc["vectors"], enc["name"]
+
+
 def get_query_embedder(state):
     if "query_embedder" not in state:
         from sentence_transformers import SentenceTransformer
@@ -46,10 +164,15 @@ def get_query_embedder(state):
     return state["query_embedder"]
 
 
-def embed_query(state, text):
+def embed_query(state, text, index=None):
+    """One normalized BGE-M3 vector, shape (1, d). Pass the index it will
+    search and a dimension mismatch fails loudly instead of returning noise."""
     model = get_query_embedder(state)
-    return model.encode([text], convert_to_numpy=True,
-                        normalize_embeddings=True).astype("float32")
+    q = model.encode([text], convert_to_numpy=True,
+                     normalize_embeddings=True).astype("float32")
+    if index is not None:
+        sr.check_query_dim(index, q)
+    return q
 
 
 # ---------------------------------------------------------------------------

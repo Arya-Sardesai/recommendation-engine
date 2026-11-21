@@ -1,0 +1,376 @@
+
+====================================================================================================
+  a heist with dark humour
+====================================================================================================
+  [bge]
+    + 0.640  Robert B. Parker's Old Black Magic (Ace Atkins) [novel]
+    * 0.639  Everyone in This Bank Is a Thief (Benjamin Stevenson) [novel]
+    + 0.625  Cyberpunk 2077: No Coincidence (Rafał Kosik) [novel]
+    + 0.623  The Man with the Getaway Face (Richard Stark) [novel]
+    + 0.621  The Thief (Fuminori Nakamura) [novel]
+    + 0.620  The Mystery of the Pantomime Cat (Enid Blyton) [novel]
+    + 0.617  High Force (L.J. Ross) [novel]
+    + 0.617  The Good Thief's Guide to Amsterdam (Chris Ewan) [novel]
+  [qwen]
+    * 0.729  Everyone in This Bank Is a Thief (Benjamin Stevenson) [novel]
+      0.662  Florida Roadkill (Tim Dorsey) [novel]
+      0.660  The Heist (Janet Evanovich) [novel]
+      0.657  Burglars Can't Be Choosers (Lawrence Block) [novel]
+      0.656  The Job (Janet Evanovich) [novel]
+      0.653  Pros and Cons (Janet Evanovich) [novella]
+    + 0.639  Razor Girl (Carl Hiaasen) [novel]
+    + 0.636  The Chase (Janet Evanovich) [novel]
+  [qwen_mix]
+    * 0.740  Everyone in This Bank Is a Thief (Benjamin Stevenson) [novel]
+      0.706  The Job (Janet Evanovich) [novel]
+      0.705  Florida Roadkill (Tim Dorsey) [novel]
+      0.697  The Heist (Janet Evanovich) [novel]
+      0.693  Burglars Can't Be Choosers (Lawrence Block) [novel]
+      0.691  Pros and Cons (Janet Evanovich) [novella]
+    + 0.686  The scam a Fox and O'Hare novel (Janet Evanovich) [novel]
+    + 0.683  The Sour Lemon Score (Richard Stark) [novel]
+
+====================================================================================================
+  non-fiction about crime in Mumbai
+====================================================================================================
+  [bge]
+    * 0.611  Private India (Ashwin Sanghi) [novel]
+    + 0.599  Narcopolis (Jeet Thayil) [novel]
+    * 0.591  Maximum City (Suketu Mehta) [reportage]
+    * 0.588  A Walk Across the Sun (Corban Addison) [novel]
+    + 0.562  The Perfect Murder (H. R. F. Keating)
+    + 0.554  Bombay Stories (Saadat Hasan Manto) [short-stories]
+    + 0.553  The Mistress of Bhatia House (Sujata Massey) [novel]
+    + 0.550  Beautiful Thing (Sonia Faleiro) [reportage]
+  [qwen]
+    * 0.661  Maximum City (Suketu Mehta) [reportage]
+    * 0.547  Private India (Ashwin Sanghi) [novel]
+      0.547  Sacred Games: A Novel (Vikram A. Chandra) [novel]
+      0.539  Ghettoside: Investigating a Homicide Epidemi (Jill Leovy) [reportage]
+    * 0.536  A Walk Across the Sun (Corban Addison) [novel]
+    + 0.527  Savage Appetites: Four True Stories of Women (Rachel Monroe) [reportage]
+      0.523  Languages in International Business (Stephen Hagen) [reportage]
+      0.523  Homicide: A Year on the Killing Streets (David Simon) [reportage]
+  [qwen_mix]
+    * 0.757  Maximum City (Suketu Mehta) [reportage]
+      0.663  Homicide: A Year on the Killing Streets (David Simon) [reportage]
+      0.656  Languages in International Business (Stephen Hagen) [reportage]
+      0.654  Ghettoside: Investigating a Homicide Epidemi (Jill Leovy) [reportage]
+      0.652  Sacred Games: A Novel (Vikram A. Chandra) [novel]
+    * 0.652  Private India (Ashwin Sanghi) [novel]
+    * 0.649  A Walk Across the Sun (Corban Addison) [novel]
+    + 0.633  Zodiac (Robert Graysmith) [true-crime]
+
+====================================================================================================
+  cozy fantasy with found family
+====================================================================================================
+  [bge]
+    + 0.621  The Traveller (Hari Conner) [graphic-novel]
+    * 0.595  The Only Purple House in Town (Ann Aguirre) [novel]
+    + 0.594  The Hidden (Melanie Golding) [novel]
+    + 0.589  Dog Days (Jeff Kinney) [graphic-novel]
+    + 0.588  The Healer (Hari Conner) [graphic-novel]
+    + 0.586  Some Kind of Happiness (Claire Legrand) [novel]
+    + 0.583  Fablehaven (Brandon Mull) [novel]
+    + 0.583  The Weird Sisters (Eleanor Brown) [novel]
+  [qwen]
+      0.682  Legends & Lattes (Travis Baldree) [novel]
+    * 0.677  The Only Purple House in Town (Ann Aguirre) [novel]
+      0.668  The Very Secret Society of Irregular Witches (Sangu Mandanna) [novel]
+      0.656  House of Frank (Kay  Synclaire) [novel]
+    + 0.640  The Fellowship of Puzzlemakers (Samuel Burr) [novel]
+    + 0.627  The Lord of Stariel (A.J. Lancaster) [novel]
+      0.623  The House in the Cerulean Sea (TJ Klune) [novel]
+    + 0.622  A Coup of Tea (Casey  Blair) [novel]
+  [qwen_mix]
+      0.740  Legends & Lattes (Travis Baldree) [novel]
+    * 0.731  The Only Purple House in Town (Ann Aguirre) [novel]
+      0.723  House of Frank (Kay  Synclaire) [novel]
+      0.721  The Very Secret Society of Irregular Witches (Sangu Mandanna) [novel]
+      0.711  The House in the Cerulean Sea (TJ Klune) [novel]
+    + 0.705  A Fellowship of Librarians and Dragons (J. Penner) [novel]
+    + 0.700  Greenteeth (Molly O'Neill) [novel]
+    + 0.699  The Keeper of Magical Things (Julie Leong) [novel]
+
+====================================================================================================
+  a slow literary novel about grief
+====================================================================================================
+  [bge]
+    * 0.606  The Labyrinth (Amanda Lohrey) [novel]
+      0.603  Aliss at the Fire (Jon Fosse)
+    + 0.595  Slow Man (J.M. Coetzee) [novel]
+    + 0.590  Slowness (Milan Kundera) [novel]
+    + 0.587  The Festival of Insignificance (Milan Kundera) [novel]
+    + 0.586  The Slow Regard of Silent Things (Patrick Rothfuss) [novella]
+    + 0.583  The Storyteller (Jodi Picoult) [novel]
+    + 0.583  The Remains (Margo Glantz)
+  [qwen]
+      0.693  The White Book (Han Kang) [novel]
+      0.692  The Sea (John Banville) [novel]
+      0.688  Telephone (Percival Everett) [novel]
+    * 0.661  The Labyrinth (Amanda Lohrey) [novel]
+    + 0.654  The Phone Booth at the Edge of the World (Laura Imai Messina) [novel]
+      0.653  The Furrows (Namwali Serpell) [novel]
+      0.653  A Woman's Story (Annie Ernaux) [memoir]
+      0.652  The Phone Box at the Edge of the World (Laura Imai Messina) [novel]
+  [qwen_mix]
+      0.739  Telephone (Percival Everett) [novel]
+      0.721  The Sea (John Banville) [novel]
+      0.721  The White Book (Han Kang) [novel]
+      0.699  The Furrows (Namwali Serpell) [novel]
+      0.697  A Woman's Story (Annie Ernaux) [memoir]
+    * 0.696  The Labyrinth (Amanda Lohrey) [novel]
+      0.694  The Phone Box at the Edge of the World (Laura Imai Messina) [novel]
+      0.684  Aliss at the Fire (Jon Fosse)
+
+====================================================================================================
+  hard science fiction about first contact
+====================================================================================================
+  [bge]
+      0.645  Rejoice (Steven Erikson) [novel]
+    + 0.642  Constellation Games (Leonard Richardson) [novel]
+    + 0.642  On Earth as It Is on Television (Emily  Jane) [novel]
+    + 0.634  Infinity Beach (Jack McDevitt) [novel]
+    + 0.633  Hard Duty (Mark E. Cooper) [novel]
+    * 0.627  Wherever Seeds May Fall (Peter Cawdron)
+    + 0.626  Prador Moon (Neal Asher) [novel]
+    + 0.623  Expert (Alessandra Hazard) [novel]
+  [qwen]
+    * 0.650  Wherever Seeds May Fall (Peter Cawdron)
+      0.624  Mindbridge (Joe Haldeman) [novel]
+      0.612  Anomaly (Peter Cawdron)
+      0.610  His Master's Voice (Stanisław Lem) [novel]
+      0.607  Jumpnauts: A Novel (Hao Jingfang) [novel]
+      0.607  Yesterday's Kin (Nancy Kress)
+      0.599  Rejoice (Steven Erikson) [novel]
+    + 0.598  New Earth (Ben Bova)
+  [qwen_mix]
+      0.709  Anomaly (Peter Cawdron)
+    * 0.708  Wherever Seeds May Fall (Peter Cawdron)
+      0.693  His Master's Voice (Stanisław Lem) [novel]
+      0.683  Mindbridge (Joe Haldeman) [novel]
+      0.675  Jumpnauts: A Novel (Hao Jingfang) [novel]
+      0.672  Yesterday's Kin (Nancy Kress)
+    + 0.669  Dark Light (Ken MacLeod) [novel]
+    + 0.665  Death's End (Cixin Liu) [novel]
+
+====================================================================================================
+  a funny, warm small-town mystery
+====================================================================================================
+  [bge]
+    + 0.664  Hobtown Mystery Stories, Vol. 1 (Kris Bertin) [novel]
+    + 0.664  Scrapbook of Secrets (Mollie Cox Bryan)
+    * 0.653  A Game of Cones (Abby Collette) [novel]
+    + 0.649  For Whom the Book Tolls (Laura Gail Black)
+    + 0.647  The Secret, Book & Scone Society (Ellery Adams) [novel]
+    + 0.646  Cat on the scent (Rita Mae Brown) [novel]
+    + 0.643  If It Makes You Happy (Julie Olivia) [novel]
+    + 0.635  No One Else Can Have You (Kathleen  Hale) [novel]
+  [qwen]
+      0.726  The Expectant Detectives (Kat Ailes) [novel]
+      0.702  The Killings at Badger's Drift (Caroline Graham) [novel]
+    + 0.702  The Body in the Bookstore (Ellie Alexander) [novel]
+      0.701  Murder at the Lakeside Library (Holly Danvers) [novel]
+    * 0.701  A Game of Cones (Abby Collette) [novel]
+      0.697  Flipped for Murder (Maddie Day)
+      0.693  Murder in an Irish Village (Carlene O'Connor) [novel]
+      0.690  'Twas the Knife Before Christmas (Jacqueline Frost)
+  [qwen_mix]
+      0.763  The Expectant Detectives (Kat Ailes) [novel]
+      0.757  The Killings at Badger's Drift (Caroline Graham) [novel]
+    * 0.742  A Game of Cones (Abby Collette) [novel]
+      0.738  'Twas the Knife Before Christmas (Jacqueline Frost)
+      0.735  Murder in an Irish Village (Carlene O'Connor) [novel]
+      0.735  Flipped for Murder (Maddie Day)
+    + 0.734  Rotten to the Core (T.E. Kinsey)
+      0.733  Murder at the Lakeside Library (Holly Danvers) [novel]
+
+====================================================================================================
+  a bleak thriller about money and ambition
+====================================================================================================
+  [bge]
+    + 0.605  V for Vendetta (Alan Moore) [graphic-novel]
+    + 0.605  The Court of Broken Knives (Anna Smith Spark) [novel]
+    + 0.601  Money (Martin Amis) [novel]
+    + 0.600  Talia (Daniel J. Volpe) [novel]
+    + 0.597  Caledonian Road (Andrew O'Hagan) [novel]
+    * 0.596  Quiet in Her Bones (Nalini Singh) [novel]
+    + 0.596  The Singer's Gun (Emily St. John Mandel) [novel]
+    + 0.596  Stone Cold Fox (Rachel Koller Croft) [novel]
+  [qwen]
+      0.691  Entitlement (Rumaan Alam) [novel]
+      0.660  The 6:20 Man (David Baldacci) [novel]
+      0.652  Billion Dollar Whale: The Man Who Fooled Wal (Tom Wright) [reportage]
+      0.641  The Silver Bears (Paul Erdman)
+      0.629  The Banker’s Wife (Cristina Alger)
+    + 0.619  Age of Vice (Deepti Kapoor) [novel]
+    * 0.614  Quiet in Her Bones (Nalini Singh) [novel]
+    + 0.610  The Fund: Ray Dalio, Bridgewater Associates, (Rob Copeland)
+  [qwen_mix]
+      0.720  Entitlement (Rumaan Alam) [novel]
+      0.698  The 6:20 Man (David Baldacci) [novel]
+      0.691  The Silver Bears (Paul Erdman)
+      0.675  Billion Dollar Whale: The Man Who Fooled Wal (Tom Wright) [reportage]
+    * 0.672  Quiet in Her Bones (Nalini Singh) [novel]
+    + 0.671  The Financier (Theodore Dreiser) [novel]
+    + 0.671  The Obsession (Nikki Sloane) [novel]
+      0.663  The Banker’s Wife (Cristina Alger)
+
+====================================================================================================
+  a satirical novel about office life
+====================================================================================================
+  [bge]
+      0.655  Several People Are Typing (Calvin Kasulke) [novel]
+    * 0.655  e. (Matt Beaumont) [novel]
+    * 0.647  The Joy of Work: Dilbert's Guide to Finding  (Scott Adams) [essays]
+    * 0.633  Company (Max Barry) [novel]
+    + 0.629  Smoking Behind the Supermarket with You, Vol (Jinushi) [graphic-novel]
+    + 0.628  Secret Santa (Andrew Shaffer) [novel]
+    + 0.627  Summer Romance (Annabel Monaghan) [novel]
+    + 0.624  Attachments (Rainbow Rowell) [novel]
+  [qwen]
+    * 0.694  The Joy of Work: Dilbert's Guide to Finding  (Scott Adams) [essays]
+      0.666  100 Tricks to Appear Smart in Meetings: How  (Sarah  Cooper)
+      0.652  Discontent (Beatriz Serrano) [novel]
+    * 0.627  e. (Matt Beaumont) [novel]
+    * 0.610  Company (Max Barry) [novel]
+    + 0.600  Scoop (Evelyn Waugh) [novel]
+      0.596  The Dilbert Principle (Scott Adams) [polemic]
+      0.585  JPod (Douglas Coupland) [novel]
+  [qwen_mix]
+    * 0.772  The Joy of Work: Dilbert's Guide to Finding  (Scott Adams) [essays]
+      0.734  100 Tricks to Appear Smart in Meetings: How  (Sarah  Cooper)
+      0.723  Discontent (Beatriz Serrano) [novel]
+    * 0.718  e. (Matt Beaumont) [novel]
+    * 0.703  Company (Max Barry) [novel]
+      0.671  JPod (Douglas Coupland) [novel]
+      0.669  The Dilbert Principle (Scott Adams) [polemic]
+      0.668  Several People Are Typing (Calvin Kasulke) [novel]
+
+====================================================================================================
+  a sprawling Indian family saga across generations
+====================================================================================================
+  [bge]
+    * 0.710  The Trotter-Nama (Allan Sealy)
+    + 0.687  Inside the Haveli (Rama Mehta)
+      0.659  A Place for Us (Fatima Farheen Mirza) [novel]
+    + 0.636  The Art of Losing (Alice Zeniter)
+    + 0.609  Some Luck (Jane Smiley) [novel]
+    * 0.606  A History of Burning (Janika Oza) [novel]
+    + 0.606  Circle Of Wonder: A Native American Christma (N. Scott Momaday) [novella]
+    * 0.604  My Beloved Life (Amitava Kumar) [novel]
+  [qwen]
+    * 0.664  The Trotter-Nama (Allan Sealy)
+    * 0.617  A History of Burning (Janika Oza) [novel]
+      0.612  The Tears of the Rajas (Ferdinand Mount)
+      0.602  The Year of the Runaways (Sunjeev Sahota) [novel]
+    + 0.598  A Suitable Boy (Vikram Seth) [novel]
+      0.597  You Bring the Distant Near (Mitali Perkins) [novel]
+    * 0.594  My Beloved Life (Amitava Kumar) [novel]
+    + 0.590  The Sleepwalker's Guide to Dancing (Mira Jacob) [novel]
+  [qwen_mix]
+    * 0.751  The Trotter-Nama (Allan Sealy)
+      0.689  You Bring the Distant Near (Mitali Perkins) [novel]
+      0.686  The Year of the Runaways (Sunjeev Sahota) [novel]
+    + 0.686  An Atlas of Impossible Longing (Anuradha Roy) [novel]
+    * 0.684  My Beloved Life (Amitava Kumar) [novel]
+      0.683  A Place for Us (Fatima Farheen Mirza) [novel]
+    * 0.679  A History of Burning (Janika Oza) [novel]
+      0.678  The Tears of the Rajas (Ferdinand Mount)
+
+====================================================================================================
+  short punchy noir with a cynical narrator
+====================================================================================================
+  [bge]
+    + 0.586  The Black Wolf (Louise Penny) [novel]
+    + 0.582  Out of the Mirror, Darkness (Garth Nix) [novella]
+    + 0.581  Pandora Hearts, Vol. 20 (Jun Mochizuki) [graphic-novel]
+    + 0.578  Brief Interviews with Hideous Men (David Foster Wallace) [short-stories]
+    + 0.574  Barely Functional Adult (Meichi Ng) [short-stories]
+    + 0.572  The Trees Grew Because I Bled There: Collect (Eric LaRocca) [short-stories]
+    + 0.572  Small Horrors: A Collection of Fifty Creepy  (Darcy Coates) [short-stories]
+    + 0.570  Coffin Moon (Keith Rosson) [novel]
+  [qwen]
+      0.661  Crime novels (Jim Thompson) [reference]
+      0.657  White Jazz (James Ellroy) [novel]
+      0.654  Pomona Queen (Kem Nunn)
+      0.650  Collected Stories (Raymond Chandler) [short-stories]
+      0.648  The Hunter (Richard Stark) [novel]
+    + 0.647  Suicide Run: Three Harry Bosch Stories (Michael Connelly) [short-stories]
+      0.646  The Big Sleep  and Other Novels (Raymond Chandler) [novel]
+      0.642  Clandestine (James Ellroy) [novel]
+  [qwen_mix]
+      0.696  Crime novels (Jim Thompson) [reference]
+      0.695  Collected Stories (Raymond Chandler) [short-stories]
+      0.693  Pomona Queen (Kem Nunn)
+      0.688  White Jazz (James Ellroy) [novel]
+      0.686  The Hunter (Richard Stark) [novel]
+    + 0.684  The Outfit (Richard Stark) [novel]
+      0.682  The Big Sleep  and Other Novels (Raymond Chandler) [novel]
+      0.681  Clandestine (James Ellroy) [novel]
+
+====================================================================================================
+  a memoir by a comedian
+====================================================================================================
+  [bge]
+    + 0.736  Sleepwalk With Me and Other Painfully True S (Mike Birbiglia) [memoir]
+    + 0.666  Surprisingly Down to Earth, and Very Funny:  (Limmy) [memoir]
+    + 0.650  The Bedwetter: Stories of Courage, Redemptio (Sarah Silverman) [memoir]
+    + 0.646  The New York Regional Mormon Singles Hallowe (Elna Baker) [memoir]
+    + 0.645  A Horse Walks into a Bar (David Grossman) [novel]
+      0.641  My Booky Wook (Russell Brand) [memoir]
+    + 0.639  So, Anyway...: The Autobiography (John Cleese) [memoir]
+    + 0.639  Take the Cannoli (Sarah Vowell)
+  [qwen]
+      0.732  Born Standing Up: A Comic's Life (Steve Martin)
+      0.731  Joyful Recollections of Trauma (Paul Scheer) [memoir]
+      0.705  Based on a True Story (Norm Macdonald) [memoir]
+      0.686  Yearbook (Seth Rogen) [essays]
+    + 0.680  And Away... (Bob Mortimer) [memoir]
+      0.679  Perfect Sound Whatever (James Acaster) [memoir]
+      0.679  Born A Crime: Stories from a South African C (Trevor Noah) [memoir]
+      0.677  Last Words (George Carlin) [memoir]
+  [qwen_mix]
+      0.805  Joyful Recollections of Trauma (Paul Scheer) [memoir]
+      0.795  Born Standing Up: A Comic's Life (Steve Martin)
+      0.786  Based on a True Story (Norm Macdonald) [memoir]
+      0.765  Yearbook (Seth Rogen) [essays]
+      0.763  My Booky Wook (Russell Brand) [memoir]
+      0.762  Last Words (George Carlin) [memoir]
+      0.760  Perfect Sound Whatever (James Acaster) [memoir]
+      0.756  Born A Crime: Stories from a South African C (Trevor Noah) [memoir]
+
+====================================================================================================
+  historical fiction set in Mumbai
+====================================================================================================
+  [bge]
+      0.627  Bombay Stories (Saadat Hasan Manto) [short-stories]
+    * 0.619  Murder in Old Bombay (Nev March)
+    * 0.612  Such a Long Journey (Rohinton Mistry) [novel]
+    + 0.594  The murder of the maharajah (H. R. F. Keating)
+    + 0.591  Narcopolis (Jeet Thayil) [novel]
+    + 0.590  A Walk Across the Sun (Corban Addison) [novel]
+    + 0.574  The strangler vine (Miranda Carter) [novel]
+      0.573  Maximum City (Suketu Mehta) [reportage]
+  [qwen]
+    * 0.601  Murder in Old Bombay (Nev March)
+    * 0.594  Such a Long Journey (Rohinton Mistry) [novel]
+      0.582  Zen (Shabnam Minwalla)
+      0.568  The Lost Man of Bombay (Vaseem Khan)
+      0.560  All the Lives We Never Lived: Shortlisted fo (Anuradha Roy)
+    + 0.558  The Mistress of Bhatia House (Sujata Massey) [novel]
+      0.553  Maximum City (Suketu Mehta) [reportage]
+      0.552  The Secret Keeper of Jaipur (Alka Joshi)
+  [qwen_mix]
+    * 0.688  Murder in Old Bombay (Nev March)
+    * 0.679  Such a Long Journey (Rohinton Mistry) [novel]
+      0.676  Zen (Shabnam Minwalla)
+      0.653  Bombay Stories (Saadat Hasan Manto) [short-stories]
+      0.643  The Lost Man of Bombay (Vaseem Khan)
+    + 0.639  A Rising Man (Abir Mukherjee) [novel]
+      0.635  All the Lives We Never Lived: Shortlisted fo (Anuradha Roy)
+      0.634  The Secret Keeper of Jaipur (Alka Joshi)
+
+*  in all three lists    +  only in this list    [form] = fiction/non-fiction label
+Per query, which list would you actually read from? Note the queries where
+qwen or qwen_mix is clearly better, and whether that is worth a 4B model per request.
