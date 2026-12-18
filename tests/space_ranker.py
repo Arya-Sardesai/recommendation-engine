@@ -104,7 +104,9 @@ _SPEC = {
 
 # Call-site arguments that are expressions in app.py (session state, loaded
 # frames) rather than literals. The agent supplies its own equivalent.
-_DYNAMIC_ARGS = {"tags_df", "skip_ids", "forms", "awards", "pin"}
+# dnf_ids / hide_ids (Nov 22, books Reading tab): the agents pass none yet, so
+# the ranker's defaults apply (no DNF dislikes, nothing hidden).
+_DYNAMIC_ARGS = {"tags_df", "skip_ids", "forms", "awards", "pin", "dnf_ids", "hide_ids"}
 
 # Wrappers app.py puts around a ranker call: name -> position of the ranker
 # among the wrapper's positional arguments. _rec_cached(slot, fn, *args, **kw).
@@ -131,6 +133,21 @@ def space_ns():
                  "_drop_stale_indices", "_normalize", "lang_label", "network_label",
                  "clean_genres", "_book_genre_allow", "_creator_names"}
         ns = load_ranker(APP_PY, require=tuple(sorted(need)), verbose=False)
+        # ranker_loader puts faiss=None in the namespace when the import fails
+        # (the evals that never touch an index still run). Every index loader
+        # here needs it, and without this check the failure surfaces much
+        # later as "'NoneType' object has no attribute 'read_index'", which
+        # hides the real cause. Re-import to show the actual error.
+        if ns.get("faiss") is None:
+            try:
+                import faiss  # noqa: F401
+                ns["faiss"] = faiss
+            except Exception as e:
+                raise ImportError(
+                    f"faiss does not import in this Python ({sys.executable}): "
+                    f"{type(e).__name__}: {e}. Run: python -c \"import faiss\" to see "
+                    f"the full error. If it mentions numpy, a recent install probably "
+                    f"upgraded numpy past what this faiss-cpu build supports.") from e
         # The Space downloads from the Hub; locally the same filenames sit in
         # data/processed. Every loader calls _dl(), so this one line is the
         # whole redirect.
@@ -593,7 +610,7 @@ def valid_pins(bundle, ratings, pins):
 # ---------------------------------------------------------------------------
 # Ranking
 # ---------------------------------------------------------------------------
-def rank(bundle, ratings, skipped=None, n=None, anchor_positions=None, pins=None):
+def rank(bundle, ratings, skipped=None, n=None, anchor_positions=None, pins=None, overrides=None):
     """The Space's ranker, called the way the Space's tab calls it.
 
     With no anchors this returns exactly the website's list for the profile
@@ -610,6 +627,10 @@ def rank(bundle, ratings, skipped=None, n=None, anchor_positions=None, pins=None
         pulling the list toward itself. Dislikes are untouched.
     Either way, an anchor the user rated below 4 is raised to 4 for the call,
     and an anchor the user never rated is added as a 4-star rating.
+
+    overrides: extra ranker arguments for this call only, e.g. per_anchor_cap
+    for the agent's "more like X" (the website keeps its default). Arguments
+    the ranker doesn't take are ignored.
 
     Returns (recs DataFrame, taste-signature Series or None).
     """
@@ -647,6 +668,9 @@ def rank(bundle, ratings, skipped=None, n=None, anchor_positions=None, pins=None
         kwargs["pin"] = pin_ids          # anchors pin even if the tab passed none
     if n is not None:
         kwargs["n"] = int(n)
+    for k, v in (overrides or {}).items():
+        if _accepts(fn, k):
+            kwargs[k] = v
     return fn(ratings, bundle["df"], bundle["emb"], bundle["index"], **kwargs)
 
 

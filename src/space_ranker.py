@@ -104,7 +104,9 @@ _SPEC = {
 
 # Call-site arguments that are expressions in app.py (session state, loaded
 # frames) rather than literals. The agent supplies its own equivalent.
-_DYNAMIC_ARGS = {"tags_df", "skip_ids", "forms", "awards", "pin"}
+# dnf_ids / hide_ids (Nov 22, books Reading tab): the agents pass none yet, so
+# the ranker's defaults apply (no DNF dislikes, nothing hidden).
+_DYNAMIC_ARGS = {"tags_df", "skip_ids", "forms", "awards", "pin", "dnf_ids", "hide_ids"}
 
 # Wrappers app.py puts around a ranker call: name -> position of the ranker
 # among the wrapper's positional arguments. _rec_cached(slot, fn, *args, **kw).

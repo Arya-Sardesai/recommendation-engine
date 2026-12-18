@@ -34,6 +34,8 @@ USAGE
     python tests\\eval_goodbooks.py --gb-dir data\\raw\\books\\goodbooks-10k
     python tests\\eval_goodbooks.py --gb-dir ... --users 100
     python tests\\eval_goodbooks.py --gb-dir ... --relink     # rebuild the join
+    python tests\\eval_goodbooks.py --gb-dir ... --book-rules --as-deployed --users 300 --folds 3
+                                       # A/B the book rules (Nov 21), paired per user
 """
 import argparse
 import json
@@ -328,6 +330,10 @@ def main():
     ap.add_argument("--shelf-idf", action="store_true",
                     help="A/B tag IDF weighting and the neighbourhood genre "
                          "bonus against the current default ranker")
+    ap.add_argument("--book-rules", action="store_true",
+                    help="A/B the book rules (other editions, later volumes, fan "
+                         "fiction, author-of-a-rated-book) off vs on, paired per "
+                         "user. Use with --as-deployed: that is what users see")
     ap.add_argument("--neg-floor", action="store_true",
                     help="A/B the dislike floor, similarity stretch and "
                          "per-anchor tag mix against the old shipped ranker")
@@ -359,11 +365,33 @@ def main():
     print(f"  sampled {len(users)} users\n")
 
     rec = ns["recommend_books"]
+    if args.book_rules:
+        # app.py's load_book_series reads through the Space's downloader; here
+        # the series file is read straight from data\processed, so the rules
+        # use the same series data as the live app (not the title-marker
+        # fallback). Missing names in ns = app.py without the book rules patch.
+        if "BOOK_SERIES" not in ns or "BookRules" not in ns:
+            raise SystemExit("app.py has no book rules: run hf-space\\add_book_rules.py first")
+        sp = PROCESSED / "book_series.parquet"
+        if sp.exists():
+            s = pd.read_parquet(sp)
+            ns["BOOK_SERIES"].update({str(b): (str(n or ""), float(p)) for b, n, p in
+                                      zip(s["book_id"], s["series"], s["position"])})
+            print(f"  book series: {len(ns['BOOK_SERIES']):,} books")
+        else:
+            print("  book series: MISSING -- later volumes judged by title markers only")
+        ns["_BR_SERIES_TRIED"].append(1)       # don't let BookRules try the app loader
     base_params = {} if args.as_deployed else dict(SCORING_PROTOCOL)
     print("  protocol:", "AS DEPLOYED (diversity layer on)" if args.as_deployed
           else "SCORING ONLY (author suppressors + caps lifted)")
     rows = []
-    if args.shelf_idf:
+    if args.book_rules:
+        CONFIGS = [
+            ("rules off", {"book_rules": False}),
+            ("rules on",  {"book_rules": True}),
+        ]
+        base = "rules off"
+    elif args.shelf_idf:
         CONFIGS = [
             ("current default",        {}),
             ("tag idf 0.5",            {"tag_idf": 0.5}),
@@ -395,7 +423,7 @@ def main():
             ("mix 0.75",      {"anchor_tag_mix": 0.75}),
             ("mix 1.0",       {"anchor_tag_mix": 1.0}),
         ]
-    if args.neg_floor or args.anchor_mix or args.shelf_idf:
+    if args.neg_floor or args.anchor_mix or args.shelf_idf or args.book_rules:
         per = {}
         for name, params in CONFIGS:
             merged = dict(base_params)

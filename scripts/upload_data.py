@@ -28,6 +28,12 @@ v7: adds the award files (film_awards.parquet, tv_awards.parquet, from
     shelf gate's fiction/non-fiction labels, never uploaded until now). All
     three are named in app.py (M_AWARDS, T_AWARDS, B_FORMS), so they are LIVE
     the moment they land: badges appear, and the shelf gate switches on.
+v9: book_series.parquet (Hardcover series + position per book, from
+    notebooks/pipeline/fetch_book_series.py). Used by the book rules in
+    app.py (B_SERIES) to skip later volumes of series the reader hasn't
+    started. Safe to upload before the app.py push: the live Space only
+    reads it once the pushed app.py names B_SERIES. A missing file = the
+    rule falls back to title / subtitle markers.
 """
 import re
 import sys
@@ -127,6 +133,9 @@ FILES = [
     # notebooks/pipeline/build_content_warnings.py). Display only; a missing
     # file = no lines, so it can go up before or after app.py.
     "content_warnings.parquet",
+    # Book rules (Nov 21): series + position, read by B_SERIES. Upload BEFORE
+    # pushing the app.py that has the book rules.
+    "book_series.parquet",
     # --- tv ---
     # "tv_corpus.parquet",
     # "tv_tags.parquet",                    # keyword-derived, 49.9% coverage
