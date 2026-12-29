@@ -19,6 +19,12 @@ Three checks per tester, per tab (books and films; TV is not changing):
     the titles were all chosen by the OLD vectors (those are the only picks
     anyone saw), and that only testers who used both buttons count.
 
+ 1b. The same, split by where the held-out title came from (Dec 2026):
+    "found themselves" = never shown to them as a pick (not in the export's
+    shown_log or any reaction list); "came from a pick" = the live app showed
+    it first and they rated it. Live vectors re-find their own picks easily,
+    so only the first group is a fair test of NEW vectors.
+
  3. THE LISTS. Each tester's top 20 on every variant goes into a text file
     (tests\\friends_replay.txt), with [SAVED] / [REJECTED] marks, to read.
 
@@ -109,6 +115,19 @@ def verdicts(d, cfg):
     return out, titles
 
 
+def shown_ids(d, cfg, kind):
+    """Every id the app showed this tester as a pick, for this kind."""
+    ids = {str(s.get("id")) for s in ((d.get("data") or {}).get("shown_log") or [])
+           if isinstance(s, dict) and s.get("kind") == kind}
+    sec = d.get(cfg["section"]) or {}
+    rows = list(sec.get("recommended") or []) + list(sec.get("earlier_picks_you_reacted_to") or [])
+    for t in (sec.get("other_tabs") or {}).values():
+        rows += list(t)
+    ids |= {str(r.get("id")) for r in rows if isinstance(r, dict)}
+    ids.discard("None")
+    return ids
+
+
 def separation(rank, verd):
     s = [rank.get(i, DEEP + 1) for i, v in verd.items() if v == "saved"]
     n = [rank.get(i, DEEP + 1) for i, v in verd.items() if v == "rejected"]
@@ -165,7 +184,7 @@ def run_kind(kind, friends, variants, ns, out):
             continue
         v, titles = verdicts(d, cfg)
         people[name] = {"ratings": rs, "skips": list((d.get("data") or {}).get(cfg["skips"]) or []),
-                        "verd": v, "titles": titles}
+                        "verd": v, "titles": titles, "shown": shown_ids(d, cfg, kind)}
     if not people:
         print(f"\n{kind}: no tester has 5+ ratings")
         return
@@ -183,6 +202,10 @@ def run_kind(kind, friends, variants, ns, out):
             print(f"  (no files for {kind} variant {v}; skipped)")
 
     loo, sep, found, lists = {}, {}, {}, {}
+    # True = the held-out title was shown to them as a pick before they rated it.
+    # Same order for every variant (same people, same ratings).
+    seen_flags = [str(r[cfg["rid"]]) in p["shown"]
+                  for p in people.values() for r in p["ratings"] if r["rating"] >= LIKE]
     for vname, ef, xf in sets:
         emb = np.load(ef).astype("float32")
         index = faiss.read_index(str(xf))
@@ -228,6 +251,29 @@ def run_kind(kind, friends, variants, ns, out):
             lo, hi, pw = boot(loo[base], rk)
             line += f"{f'[{lo:+.4f}, {hi:+.4f}]':>24}{pw:>9.0%}{' <<' if (lo > 0 or hi < 0) else ''}"
         print(line)
+
+    def table(label, keep):
+        n_k = sum(keep)
+        print(f"\n  1b. {label}  ({n_k} titles)")
+        if n_k == 0:
+            return
+        print(f"  {'variant':<28}{'hit@20':>8}{'hit@50':>8}{'MRR':>8}{'95% CI (MRR gain)':>24}{'P(worse)':>10}")
+        for v, rk in loo.items():
+            sub = [r for r, k in zip(rk, keep) if k]
+            line = (f"  {v:<28}{sum(1 for r in sub if r and r <= 20) / n_k:>8.3f}"
+                    f"{sum(1 for r in sub if r) / n_k:>8.3f}{sum(1.0 / r for r in sub if r) / n_k:>8.3f}")
+            if v != base and base in loo:
+                bsub = [r for r, k in zip(loo[base], keep) if k]
+                lo, hi, pw = boot(bsub, sub)
+                line += f"{f'[{lo:+.4f}, {hi:+.4f}]':>24}{pw:>9.0%}{' <<' if (lo > 0 or hi < 0) else ''}"
+            print(line)
+
+    if any(len(rk) != len(seen_flags) for rk in loo.values()):
+        print("\n  1b. skipped: held-out lists differ in length")
+    else:
+        table("FOUND THEMSELVES (never shown as a pick) -- the fair test for new vectors",
+              [not f for f in seen_flags])
+        table("CAME FROM A PICK (shown by the live app first)", seen_flags)
 
     judged = [n for n, p in people.items()
               if any(v == "saved" for v in p["verd"].values())
@@ -280,6 +326,16 @@ def main():
         sys.exit(f"no Space backups found in {args.dir}")
     print(f"testers: {', '.join(friends)}")
     ns = load_ranker(SPACE_APP, require=("recommend_books", "recommend_movies"), verbose=False)
+    # Book rules: read the series file straight from data\processed (the app's
+    # loader downloads from the dataset repo, which the replay cannot do).
+    if "BOOK_SERIES" in ns and "_BR_SERIES_TRIED" in ns:
+        sp = PROCESSED / "book_series.parquet"
+        if sp.exists():
+            sdf = pd.read_parquet(sp)
+            ns["BOOK_SERIES"].update({str(b): (str(n or ""), float(p)) for b, n, p in
+                                      zip(sdf["book_id"], sdf["series"], sdf["position"])})
+            print(f"book series: {len(ns['BOOK_SERIES']):,} books")
+        ns["_BR_SERIES_TRIED"].append(1)
     out = [f"friends replay -- testers: {', '.join(friends)}",
            "'+' = a pick the old vectors did not show this person."]
     for kind in args.kinds:

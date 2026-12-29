@@ -1,0 +1,46 @@
+testers: abishek, atharv, ghanty, kaatya, kk, meryl, nakadi, olivia, wayne
+book series: 43,552 books
+
+====================================================================================================
+  MOVIE: 9 testers (abishek 16, atharv 30, ghanty 43, kaatya 48, kk 59, meryl 55, nakadi 144, olivia 58, wayne 48 ratings), 375 held-out titles
+====================================================================================================
+  old (bge-m3): abishek done
+  old (bge-m3): atharv done
+  old (bge-m3): ghanty done
+  old (bge-m3): kaatya done
+  old (bge-m3): kk done
+  old (bge-m3): meryl done
+  old (bge-m3): nakadi done
+  old (bge-m3): olivia done
+  old (bge-m3): wayne done
+  bge_qwen_cat50: abishek done
+  bge_qwen_cat50: atharv done
+  bge_qwen_cat50: ghanty done
+  bge_qwen_cat50: kaatya done
+  bge_qwen_cat50: kk done
+  bge_qwen_cat50: meryl done
+  bge_qwen_cat50: nakadi done
+  bge_qwen_cat50: olivia done
+  bge_qwen_cat50: wayne done
+
+  1. LEAVE-ONE-OUT  (375 held-out titles, pooled; paired vs old)
+  variant                       hit@20  hit@50     MRR       95% CI (MRR gain)  P(worse)
+  old (bge-m3)                   0.112   0.163   0.031
+  bge_qwen_cat50                 0.083   0.157   0.018      [-0.0239, -0.0033]     100% <<
+
+  1b. FOUND THEMSELVES (never shown as a pick) -- the fair test for new vectors  (313 titles)
+  variant                       hit@20  hit@50     MRR       95% CI (MRR gain)  P(worse)
+  old (bge-m3)                   0.038   0.070   0.014
+  bge_qwen_cat50                 0.038   0.083   0.007      [-0.0169, +0.0001]      97%
+
+  1b. CAME FROM A PICK (shown by the live app first)  (62 titles)
+  variant                       hit@20  hit@50     MRR       95% CI (MRR gain)  P(worse)
+  old (bge-m3)                   0.484   0.629   0.116
+  bge_qwen_cat50                 0.306   0.532   0.073      [-0.0881, -0.0003]      98% <<
+
+  2. SAVED vs REJECTED  (separation: 0.50 = no better than chance; in top 50 = would still be shown)
+  variant                                             atharv                        ghanty                        kaatya                        nakadi                        olivia                         wayne
+  old (bge-m3)                      0.50  saved 4/6  rej 6/8    0.68  saved 9/9  rej 13/18      0.55  saved 3/7  rej 2/6   0.43  saved 10/18  rej 8/13      0.35  saved 4/5  rej 4/4     0.58  saved 7/9  rej 8/16
+  bge_qwen_cat50                    0.66  saved 5/6  rej 3/8     0.71  saved 3/9  rej 3/18      0.52  saved 0/7  rej 1/6    0.41  saved 4/18  rej 3/13      0.45  saved 1/5  rej 1/4     0.56  saved 3/9  rej 2/16
+
+  3. THE LISTS: wrote C:\Users\aryas\Desktop\Poject\reccomendation-engine\tests\friends_replay.txt  -- read each tester's lists side by side.

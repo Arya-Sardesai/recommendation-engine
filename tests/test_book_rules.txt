@@ -1,0 +1,280 @@
+﻿series data: 43,552 books from data\processed\book_series.parquet
+catalogue 86,081 books; rules from book_rules_block.py
+
+====================================================================================================
+1. NAMED CASES
+====================================================================================================
+   Cinema Speculation (audiobook)                 Edoardo Ballerini      -> another edition of a rated book    (want: skip: edition)
+   Dune: The Graphic Novel, Book 1                Brian Herbert          -> another edition of a rated book    (want: skip: edition)
+   Red Rising (2 of 2) [Dramatized Adaptation]    Pierce Brown           -> another edition of a rated book    (want: skip: edition)
+   Red Rising (2 of 2) [Dramatized Adaptation]    Stephanie N├⌐meth-Parke -> another edition of a rated book    (want: skip: edition)
+   The Alchemist                                  H. P. Lovecraft        -> kept                               (want: Lovecraft / Bacigalupi rows: keep)
+   The Alchemist                                  Paolo Bacigalupi       -> a later volume of a series         (want: Lovecraft / Bacigalupi rows: keep)
+   The Alchemist                                  Roman Romanovich       -> a later volume of a series         (want: Lovecraft / Bacigalupi rows: keep)
+   The Archer                                     Margaret Jull Costa    -> by the author of a rated book      (want: skip: author of a rated book)
+   Manacled                                       SenLinYu               -> fan fiction                        (want: skip: fan fiction)
+   All The Young Dudes                            MsKingBean89           -> fan fiction                        (want: skip: fan fiction)
+   Morning Star                                   Pierce Brown           -> a later volume of a series         (want: skip: later volume)
+   False Gods                                     Graham McNeill         -> a later volume of a series         (want: skip: later volume)
+   Disquiet Gods                                  Christopher Ruocchio   -> a later volume of a series         (want: skip: later volume)
+   Kingdoms of Death                              Christopher Ruocchio   -> a later volume of a series         (want: skip: later volume)
+   He Who Fights with Monsters 7                  Shirtaloon             -> a later volume of a series         (want: skip: later volume)
+   Children of Memory                             Adrian Tchaikovsky     -> a later volume of a series         (want: skip: later volume)
+   A Desolation Called Peace                      Arkady Martine         -> a later volume of a series         (want: needs series data)
+   The Fall of Hyperion                           Dan Simmons            -> a later volume of a series         (want: needs series data)
+   Foundation and Empire                          Isaac Asimov           -> a later volume of a series         (want: needs series data)
+   The Soldiers of Halla                          D. J. MacHale          -> a later volume of a series         (want: needs series data)
+   Spook's: Alice                                 Joseph Delaney         -> a later volume of a series         (want: needs series data)
+   Red Rising                                     Pierce Brown           -> kept                               (want: keep: book 1)
+   Red Rising                                     Pierce Brown           -> kept                               (want: keep: book 1)
+   Red Rising                                     Stephanie N├⌐meth-Parke -> a later volume of a series         (want: keep: book 1)
+   Dune                                           Frank Herbert          -> kept                               (want: keep: book 1)
+   Children of Time                               Adrian Tchaikovsky     -> kept                               (want: keep: book 1)
+   The Woman in Cabin 10                          Ruth Ware              -> kept                               (want: keep: not a series number)
+   Catch-22                                       Joseph Heller          -> kept                               (want: keep)
+
+====================================================================================================
+2a. SERIES SAFEGUARDS COMPARED (umbrella series always kept)
+====================================================================================================
+
+   keep started series: False  keep episodic genres: False
+      SAVED    The Making of Star Wars                        The Making of Star Wars #4         Science fiction, Performing Arts, Star w  [a later volume of a series]
+      SAVED    The Winds of Dune                              Heroes of Dune #2                  Science Fiction, Fiction, Space  [a later volume of a series]
+      SAVED    Harry Potter and the Deathly Hallows           Harry Potter #7                    Fantasy, Fiction, Young Adult  [a later volume of a series]
+      SAVED    Cronus                                         The Time Traveler's Passport #6    Science Fiction, Dystopian, Fantasy  [a later volume of a series]
+   later-volume removals: saved 4, rejected 20, no reaction 148
+
+   keep started series: True   keep episodic genres: False
+      SAVED    The Making of Star Wars                        The Making of Star Wars #4         Science fiction, Performing Arts, Star w  [a later volume of a series]
+      SAVED    Cronus                                         The Time Traveler's Passport #6    Science Fiction, Dystopian, Fantasy  [a later volume of a series]
+   later-volume removals: saved 2, rejected 20, no reaction 144
+
+   keep started series: False  keep episodic genres: True 
+      SAVED    The Making of Star Wars                        The Making of Star Wars #4         Science fiction, Performing Arts, Star w  [a later volume of a series]
+      SAVED    The Winds of Dune                              Heroes of Dune #2                  Science Fiction, Fiction, Space  [a later volume of a series]
+      SAVED    Harry Potter and the Deathly Hallows           Harry Potter #7                    Fantasy, Fiction, Young Adult  [a later volume of a series]
+      SAVED    Cronus                                         The Time Traveler's Passport #6    Science Fiction, Dystopian, Fantasy  [a later volume of a series]
+   later-volume removals: saved 4, rejected 20, no reaction 119
+
+   keep started series: True   keep episodic genres: True 
+      SAVED    The Making of Star Wars                        The Making of Star Wars #4         Science fiction, Performing Arts, Star w  [a later volume of a series]
+      SAVED    Cronus                                         The Time Traveler's Passport #6    Science Fiction, Dystopian, Fantasy  [a later volume of a series]
+   later-volume removals: saved 2, rejected 20, no reaction 118
+
+====================================================================================================
+2. FRIENDS: book picks the rules would have removed (final settings)
+====================================================================================================
+   abishek      6 rated,   62 book picks shown, 16 would be removed
+      -        Darkest Hour                                   The Mediator #4                    Fantasy, Young Adult, Adventure  [a later volume of a series]
+      -        Dust                                           Silo #3                            Science Fiction, Fantasy, Fiction  [a later volume of a series]
+      -        Fifty Shades Darker                            Fifty Shades #2                    Romance, Literature & Fiction, Fiction  [a later volume of a series]
+      -        He Who Fights with Monsters 2                  He Who Fights with Monsters #2     litrpg, Fantasy, Science Fiction  [a later volume of a series]
+      -        Love Unrehearsed                               Love #2                            Young Adult, Fiction, Women  [a later volume of a series]
+      -        Paladin's Strength                             The Saint of Steel #2              Fantasy, Romance, Fiction  [a later volume of a series]
+      -        Radio Silence                                  Osemanverse #9                     Juvenile Nonfiction, Young Adult, Young   [a later volume of a series]
+      -        Rhythm of War                                  The Stormlight Archive #4          Fantasy, Science Fiction & Fantasy, Fict  [a later volume of a series]
+      -        Saga, Vol. 8                                   Saga #8                            Fantasy, Adventure, Science Fiction  [a later volume of a series]
+      -        Silver Shadows                                 Bloodlines #5                      Fantasy, Young Adult, Adventure  [a later volume of a series]
+      -        The Archer                                     no series data                     Fiction, Classics, Archery  [by the author of a rated book]
+      -        The Fiery Heart                                Bloodlines #4                      Fantasy, Young Adult, Adventure  [a later volume of a series]
+      -        The Hidden Witch                               The Witch Boy #2                   Graphic Novels, Fantasy, Juvenile Fictio  [a later volume of a series]
+      -        The Ruby Circle                                Bloodlines #6                      Fantasy, Young Adult, Adventure  [a later volume of a series]
+      -        The Story of a New Name                        The Neapolitan Novels #2           Fiction, History, Female friendship  [a later volume of a series]
+      -        The Sweet Forever                              D.C. Quartet #3                    Fiction, Classics  [a later volume of a series]
+   atharv      12 rated,   58 book picks shown, 24 would be removed
+      -        A Vow of Glory                                 The Sorcerer's Ring #5             Fantasy, Juvenile Fiction, Young Adult  [a later volume of a series]
+      -        Batman: Gothic                                 Grant Morrison's Absolute Batman # Fantasy, Adventure, Fiction  [a later volume of a series]
+      -        Blood Feud                                     Drake Chronicles #2                Young Adult, Juvenile Fiction, Fantasy  [a later volume of a series]
+      -        Burning For Revenge                            Tomorrow #5                        Fantasy, Young Adult, Adventure  [a later volume of a series]
+      -        Damascus Countdown                             The Twelfth Imam #3                Adventure, Fiction, War  [a later volume of a series]
+      -        Eternity's Wheel                               InterWorld #3                      Science Fiction, Young Adult, Adventure  [a later volume of a series]
+      -        Gotham Central, Book Three: On the Freak Beat  Gotham Central (Hardcover Reprints Comics, Science Fiction, Comics & Graphi  [a later volume of a series]
+      -        Last Stand of Dead Men                         Skulduggery Pleasant #8            Fantasy, Young Adult, Adventure  [a later volume of a series]
+      -        Manacled                                       no series data                     Fantasy, Fiction, Romance  [fan fiction]
+      -        Rainbow Road                                   Rainbow Trilogy #3                 Young Adult, Adventure, Fiction  [a later volume of a series]
+      -        The Bourne Dominion                            Jason Bourne #9                    Adventure, Fiction, History  [a later volume of a series]
+      -        The Fires of Merlin                            The Merlin Saga #3                 Classics, Fantasy, Young Adult  [a later volume of a series]
+      -        The Hunters                                    Brotherband #3                     Fantasy, Young Adult, Adventure  [a later volume of a series]
+      -        The Mission                                    Area 51 #3                         Science Fiction, Aliens, Adventure  [a later volume of a series]
+      -        The Queen of Bedlam                            Matthew Corbett #2                 Fantasy, Adventure, Fiction  [a later volume of a series]
+      -        The Seven Songs of Merlin                      The Merlin Saga #2                 Classics, Fantasy, Young Adult  [a later volume of a series]
+      -        While the Clock Ticked                         The Hardy Boys #11                 Mystery, Young Adult, Adventure  [a later volume of a series]
+      -        Witch Wraith                                   The Dark Legacy of Shannara #3     Elves, Fantasy, Adventure  [a later volume of a series]
+      SAVED    The Making of Star Wars                        The Making of Star Wars #4         Science fiction, Performing Arts, Star w  [a later volume of a series]
+      rejected All The Young Dudes - Volume Three: ΓÇÿTil the E All the Young Dudes #3             Fantasy, LGBTQ, Adventure  [fan fiction]
+      rejected Spook's: Alice                                 The Last Apprentice / Wardstone Ch Fantasy, Young Adult, Adventure  [a later volume of a series]
+      rejected The Purple Emperor                             The Faerie Wars Chronicles #2      Juvenile Fiction, Children's stories, Fa  [a later volume of a series]
+      rejected The Soldiers of Halla                          Pendragon #10                      Fantasy, Young Adult, Adventure  [a later volume of a series]
+      rejected Winds of Change                                Valdemar: Mage Winds #2            Fantasy, Young Adult, Adventure  [a later volume of a series]
+   ghanty      12 rated,   56 book picks shown, 11 would be removed
+      -        Darkest Hour                                   The Mediator #4                    Fantasy, Young Adult, Adventure  [a later volume of a series]
+      -        Fear                                           Gone #5                            Dystopian, Fantasy, Adventure  [a later volume of a series]
+      -        If There Be Thorns                             Dollanganger #3                    Classics, Young Adult, Child abuse  [a later volume of a series]
+      -        Magic Study                                    Poison Study #2                    Fantasy, Young Adult, Adventure  [a later volume of a series]
+      -        On the Way Home                                Little House #10                   Young Adult, Adventure, Classics  [a later volume of a series]
+      -        Revelation                                     Salvos #10                         Fantasy, Adventure  [a later volume of a series]
+      -        Second Grave on the Left                       Charley Davidson #2                Mystery, Fantasy, Fiction  [a later volume of a series]
+      -        Study in Slaughter                             Schooled in Magic #3               Juvenile Fiction, Fantasy, Young Adult  [a later volume of a series]
+      -        The Bitter Kingdom                             Girl of Fire and Thorns #3         Young Adult Fiction, Science fiction, Ma  [a later volume of a series]
+      -        The Scar                                       Bas-Lag #2                         Fantasy, Adventure, Fiction  [a later volume of a series]
+      -        The System of the World                        The Baroque Cycle (3 volume) #3    Fiction, Historical Fiction, Science Fic  [a later volume of a series]
+   kaatya       0 rated,    0 book picks shown, 0 would be removed
+   kk          19 rated,   98 book picks shown, 12 would be removed
+      -        And Put Away Childish Things                   Terrible Worlds: Destinations #3   Fiction, Fantasy, Science Fiction  [a later volume of a series]
+      -        Battle Ground                                  The Dresden Files #17              Fantasy, Mystery, Science Fiction & Fant  [a later volume of a series]
+      -        Charlie Bone and the Invisible Boy             The Children of the Red King #3    Fantasy, Young Adult, Adventure  [a later volume of a series]
+      -        Demon in White                                 The Sun Eater #3                   Science Fiction, Fantasy, Fiction  [a later volume of a series]
+      -        Haikyu!!, Vol. 6: Setter Battle!               Haikyu!! #6                        Comics & Graphic Novels / East Asian Sty  [a later volume of a series]
+      -        Manacled                                       no series data                     Fantasy, Fiction, Romance  [fan fiction]
+      -        Peter Pan in Scarlet                           Peter Pan #2                       Fantasy, Young Adult, Adventure  [a later volume of a series]
+      -        Second Grave on the Left                       Charley Davidson #2                Mystery, Fantasy, Fiction  [a later volume of a series]
+      -        The Return of the King                         The Lord of the Rings #3           Fantasy, Classics, Adventure  [a later volume of a series]
+      -        The Scar                                       Bas-Lag #2                         Fantasy, Adventure, Fiction  [a later volume of a series]
+      -        The Tombs of Atuan                             Earthsea Cycle #2                  Fantasy, Fiction, Young Adult  [a later volume of a series]
+      -        Ultimate Spider-Man, Volume 5: Public Scrutiny Ultimate Spider-Man (Collected Edi Comics & Graphic Novels, Comics, Adventu  [a later volume of a series]
+   meryl        0 rated,    0 book picks shown, 0 would be removed
+   nakadi      15 rated,   95 book picks shown, 31 would be removed
+      -        A Vow of Glory                                 The Sorcerer's Ring #5             Fantasy, Juvenile Fiction, Young Adult  [a later volume of a series]
+      -        Burning For Revenge                            Tomorrow #5                        Fantasy, Young Adult, Adventure  [a later volume of a series]
+      -        Deep Six                                       Dirk Pitt #7                       Adventure, Action, Suspense  [a later volume of a series]
+      -        Exodus: The Helium Sea                         Archimedes Engine #2               Science Fiction, Space  [a later volume of a series]
+      -        Forever and a Day                              Horowitz Bond #2                   Adventure, Fiction, Assassins  [a later volume of a series]
+      -        Galactic Derelict                              Time Traders/Ross Murdock #2       Classics, Fantasy, Adventure  [a later volume of a series]
+      -        Het Noordpool conflict                         Covert-One #7                      Adventure, Science Fiction, War  [a later volume of a series]
+      -        Imago                                          Xenogenesis #3                     Science Fiction, Fantasy, Fiction  [a later volume of a series]
+      -        In the Heart of Darkness                       Belisarius #2                      Fiction, Science Fiction, Fantasy  [a later volume of a series]
+      -        Invincible, Vol. 6: A Different World          Invincible (Collected Editions) #6 Graphic Novels, Comics, Fantasy  [a later volume of a series]
+      -        Memories of Ice                                Malazan Book of the Fallen #3      Fantasy, Fiction, War  [a later volume of a series]
+      -        Small Favor                                    The Dresden Files #10              Mystery, Fantasy, Thriller & Suspense  [a later volume of a series]
+      -        The Bourne Dominion                            Jason Bourne #9                    Adventure, Fiction, History  [a later volume of a series]
+      -        The Garden of Rama                             Rama #3                            Science Fiction, Fantasy, Adventure  [a later volume of a series]
+      -        The Girl from the Other Side: Si├║il, a R├║n, Vo The Girl from the Other Side: Si├║i Fantasy, Comics, Young Adult  [a later volume of a series]
+      -        The Light of All That Falls                    The Licanius Trilogy #3            Fantasy, Fiction, Science Fiction  [a later volume of a series]
+      -        The Return of the King                         The Lord of the Rings #3           Fantasy, Classics, Adventure  [a later volume of a series]
+      -        The Rise of Endymion                           Hyperion Cantos #4                 Fantasy, Science Fiction, Fiction  [a later volume of a series]
+      -        The Sea of Monsters: The Graphic Novel         Percy Jackson and the Olympians: T Fantasy, Graphic Novels, Adventure  [a later volume of a series]
+      -        Thrawn: Alliances                              Star Wars: Thrawn #2               Adventure, Fiction, Space  [a later volume of a series]
+      -        To Green Angel Tower, Part 1                   Memory, Sorrow, and Thorn #3.1     Fantasy, Fiction, Adventure  [a later volume of a series]
+      rejected Cinema Speculation (audiobook)                 no series data                     Biography & Autobiography  [another edition of a rated book]
+      rejected Disquiet Gods                                  The Sun Eater #6                   Science Fiction, Fantasy, Space Opera  [a later volume of a series]
+      rejected Dune: The Graphic Novel, Book 1                Dune: The Graphic Novel #1         Classics, Fantasy, Young Adult  [another edition of a rated book]
+      rejected False Gods                                     Der gro├ƒe Bruderkrieg #2           Science Fiction, Fantasy, War  [a later volume of a series]
+      rejected Foundation and Empire                          Foundation #2                      Science Fiction, Fantasy, Fiction  [a later volume of a series]
+      rejected He Who Fights with Monsters 7                  He Who Fights with Monsters #7     litrpg, Fantasy, Science Fiction  [a later volume of a series]
+      rejected Heaven Officials Blessing: Tian Guan Ci Fu (No Heaven Official's Blessing: Tian G Fantasy, Adventure, Fiction  [a later volume of a series]
+      rejected Kingdoms of Death                              The Sun Eater #4                   Science Fiction, Fantasy, Aliens  [a later volume of a series]
+      rejected Morning Star                                   Red Rising Saga #3                 Science Fiction, Fantasy, Fiction  [a later volume of a series]
+      rejected The Word for World Is Forest                   Hainish Cycle #5                   Science Fiction, Fantasy, Fiction  [a later volume of a series]
+   olivia      43 rated,  110 book picks shown, 41 would be removed
+      -        A Dance with Dragons                           A Song of Ice and Fire #5          Fantasy, Fiction, Adventure  [a later volume of a series]
+      -        A Traitor in Skyhold                           Mage Errant #3                     Fantasy, Young Adult, Adventure  [a later volume of a series]
+      -        Battle Ground                                  The Dresden Files #17              Fantasy, Mystery, Science Fiction & Fant  [a later volume of a series]
+      -        Berserk Deluxe Edition Volume 3                Berserk Deluxe Edition #3          Comics & Graphic Novels, Fantasy, Litera  [a later volume of a series]
+      -        Bonds of Hercules                              Villains of Lore #2                Romance, Fantasy, Fantasy romance  [a later volume of a series]
+      -        Clementine: Book Two                           Clementine (Walden) #2             Fiction, Juvenile Fiction, Friendship  [a later volume of a series]
+      -        Dark Forge                                     Masters and Mages #2               Adventure, Fantasy, Bildungsromans  [a later volume of a series]
+      -        Dead Beat                                      The Dresden Files #7               Mystery, Fantasy, Thriller & Suspense  [a later volume of a series]
+      -        Demon in White                                 The Sun Eater #3                   Science Fiction, Fantasy, Fiction  [a later volume of a series]
+      -        Five on Kirrin Island Again                    The Famous Five #6                 Adventure, Classics, Young Adult  [a later volume of a series]
+      -        Ghost Story                                    The Dresden Files #13              Mystery, Fantasy, Thriller & Suspense  [a later volume of a series]
+      -        Gormenghast                                    Gormenghast #2                     Classics, Fantasy, Fiction  [a later volume of a series]
+      -        Grave Peril                                    The Dresden Files #3               Mystery, Fantasy, Fiction  [a later volume of a series]
+      -        He Who Fights with Monsters 3                  He Who Fights with Monsters #3     litrpg, Fantasy, Science Fiction  [a later volume of a series]
+      -        He Who Fights with Monsters 5                  He Who Fights with Monsters #5     litrpg, Fantasy, Science Fiction  [a later volume of a series]
+      -        Kings Rising                                   Captive Prince #3                  LGBTQ, Fantasy, Adventure  [a later volume of a series]
+      -        Monsters of Men                                Chaos Walking #3                   Dystopian, Young Adult, Adventure  [a later volume of a series]
+      -        Morning Star                                   Red Rising Saga #3                 Science Fiction, Fantasy, Fiction  [a later volume of a series]
+      -        Onyx Storm                                     The Empyrean #3                    Romantasy, Fantasy, Romance  [a later volume of a series]
+      -        Saga, Vol. 2                                   Saga #2                            Science Fiction  [a later volume of a series]
+      -        Sita: Warrior of Mithila                       Ram Chandra #2                     Fiction, Fantasy, Adventure  [a later volume of a series]
+      -        Small Favor                                    The Dresden Files #10              Mystery, Fantasy, Thriller & Suspense  [a later volume of a series]
+      -        Spy x Family, Vol. 10                          Spy x Family #10                   Fiction, Young Adult, Adventure  [a later volume of a series]
+      -        The Art of Theft                               Lady Sherlock #4                   Adventure, LGBTQ  [a later volume of a series]
+      -        The Beast Within                               Villains #2                        Young Adult Fiction, Juvenile Fiction, A  [a later volume of a series]
+      -        The Fall of Five                               Lorien Legacies #4                 Adventure, Fantasy, Young Adult  [a later volume of a series]
+      -        The Girl from the Other Side: Si├║il, a R├║n, Vo The Girl from the Other Side: Si├║i Comics & Graphic Novels, Fantasy, Comics  [a later volume of a series]
+      -        The Hidden Witch                               The Witch Boy #2                   Graphic Novels, Fantasy, Juvenile Fictio  [a later volume of a series]
+      -        The Last Enchantment                           Arthurian Saga #3                  Classics, Fantasy, Young Adult  [a later volume of a series]
+      -        The Reptile Room                               A Series of Unfortunate Events #2  Young Adult, Fantasy, Fiction  [a later volume of a series]
+      -        The Return of the King                         The Lord of the Rings #3           Fantasy, Classics, Adventure  [a later volume of a series]
+      -        The Sea of Monsters: The Graphic Novel         Percy Jackson and the Olympians: T Fantasy, Graphic Novels, Adventure  [a later volume of a series]
+      -        The Wicked Day                                 Arthurian Saga #4                  Classics, Fantasy, Young Adult  [a later volume of a series]
+      -        The Word for World Is Forest                   Hainish Cycle #5                   Science Fiction, Fantasy, Fiction  [a later volume of a series]
+      rejected Ajin                                           Σ║£Σ║║ [Ajin] #2                       Fantasy, Young Adult, Science Fiction  [a later volume of a series]
+      rejected And Put Away Childish Things                   Terrible Worlds: Destinations #3   Fiction, Fantasy, Science Fiction  [a later volume of a series]
+      rejected Champion                                       Legend #3                          Science Fiction, Young Adult, Adventure  [a later volume of a series]
+      rejected Charlie Bone and the Invisible Boy             The Children of the Red King #3    Fantasy, Young Adult, Adventure  [a later volume of a series]
+      rejected Green Mars                                     Mars Trilogy #2                    Science Fiction, Fantasy, Adventure  [a later volume of a series]
+      rejected Manacled                                       no series data                     Fantasy, Fiction, Romance  [fan fiction]
+      rejected Of Triton                                      The Syrena Legacy #2               Young Adult Fiction, Fantasy, Young Adul  [a later volume of a series]
+   wayne       21 rated,  115 book picks shown, 13 would be removed
+      -        Children of Memory                             Children of Time #3                Science Fiction, Space, Fiction  [a later volume of a series]
+      -        China Rich Girlfriend                          Crazy Rich Asians #2               Fiction, Romance, Birthfathers  [a later volume of a series]
+      -        New Adult                                      Boy Meets Boy #3                   Fiction, LGBTQ, Fantasy  [a later volume of a series]
+      -        Record of a Spaceborn Few                      Wayfarers #3                       Science Fiction, Science Fiction & Fanta  [a later volume of a series]
+      -        The Archer                                     no series data                     Fiction, Classics, Archery  [by the author of a rated book]
+      -        The Fiery Heart                                Bloodlines #4                      Fantasy, Young Adult, Adventure  [a later volume of a series]
+      -        The Scar                                       Bas-Lag #2                         Fantasy, Adventure, Fiction  [a later volume of a series]
+      -        The Sins of Our Fathers                        The Expanse #9.5                   Science Fiction, Fantasy, Fiction  [a later volume of a series]
+      -        The Universe Doesn't Give a Flying Fuck About  Epic Series #2                     Self-Help, Humanities, Philosophy  [a later volume of a series]
+      -        Wintersteel                                    Cradle #8                          Fantasy, Adventure, Epic  [a later volume of a series]
+      SAVED    Cronus                                         The Time Traveler's Passport #6    Science Fiction, Dystopian, Fantasy  [a later volume of a series]
+      rejected A Desolation Called Peace                      Teixcalaan #2                      Science Fiction, Fiction, Science Fictio  [a later volume of a series]
+      rejected The Fall of Hyperion                           Hyperion Cantos #2                 Science Fiction  [a later volume of a series]
+
+   totals (reason, reaction):
+      a later volume of a series         -        118
+      a later volume of a series         SAVED    2
+      a later volume of a series         rejected 20
+      another edition of a rated book    rejected 2
+      by the author of a rated book      -        2
+      fan fiction                        -        2
+      fan fiction                        rejected 2
+
+====================================================================================================
+3. CATALOGUE (no ratings: fan fiction and later volumes only)
+====================================================================================================
+   fan fiction: 9   ['Manacled', 'Harry Potter and the Methods of Rationality', 'All The Young Dudes', 'Draco Malfoy and the Mortifying Ordeal of Being in Love', 'All The Young Dudes - Volume Two: Years 5 - 7', 'All The Young Dudes - Volume Three: ΓÇÿTil the End', 'All The Young Dudes - Volume One: Years 1 - 4', "All the Young Dudes: Sirius's Perspective", 'Alec']
+   later volume by position alone: 26,278; removed after the safeguards: 22,625 (26.3%)
+   later volume: 22,625 of 86,081 (26.3%)
+   the 40 most-read flagged as later volumes (check for mistakes):
+        7277  Harry Potter and the Chamber of Secrets        Harry Potter #2                    Fantasy, Fiction, Young Adult  -> vol 2
+        7221  Harry Potter and the Prisoner of Azkaban       Harry Potter #3                    Fantasy, Fiction, Young Adult  -> vol 3
+        6712  Harry Potter and the Goblet of Fire            Harry Potter #4                    Fantasy, Fiction, Young Adult  -> vol 4
+        6294  Harry Potter and the Order of the Phoenix      Harry Potter #5                    Fantasy, Fiction, Young Adult  -> vol 5
+        6238  Harry Potter and the Deathly Hallows           Harry Potter #7                    Fantasy, Fiction, Young Adult  -> vol 7
+        6140  Harry Potter and the Half-Blood Prince         Harry Potter #6                    Fantasy, Fiction, Young Adult  -> vol 6
+        5437  Catching Fire                                  The Hunger Games #2                Young Adult, Dystopian, Fiction  -> vol 2
+        5140  Mockingjay                                     The Hunger Games #3                Young Adult, Dystopian  -> vol 3
+        4056  The Well of Ascension                          The Mistborn Saga #2               Fantasy, Fiction, Magic  -> vol 2
+        3783  The Hero of Ages                               The Mistborn Saga #3               Fantasy, Fiction, Young Adult  -> vol 3
+        3596  The Da Vinci Code                              Robert Langdon #2                  Fiction, Thriller, Adventure  -> vol 2
+        3397  The Two Towers                                 The Lord of the Rings #2           Fantasy  -> vol 2
+        3307  A Clash of Kings                               A Song of Ice and Fire #2          Fantasy, Fiction, Adventure  -> vol 2
+        3178  Words of Radiance                              The Stormlight Archive #2          Fantasy, Fiction, Science Fiction & Fant  -> vol 2
+        2836  A Storm of Swords                              A Song of Ice and Fire #3          Fantasy, Fiction, Science Fiction & Fant  -> vol 3
+        2740  A Court of Mist and Fury                       A Court of Thorns and Roses #2     Fantasy, Romance, Fiction  -> vol 2
+        2721  Golden Son                                     Red Rising Saga #2                 Science Fiction, Dystopian, Fantasy  -> vol 2
+        2663  The Wise Man's Fear                            The Kingkiller Chronicle #2        Fantasy, Adventure, High Fantasy  -> vol 2
+        2654  A Feast for Crows                              A Song of Ice and Fire #4          Fantasy, Fiction, Adventure  -> vol 4
+        2645  Artificial Condition                           The Murderbot Diaries #2           Science Fiction, Fiction, Space  -> vol 2
+        2527  Oathbringer                                    The Stormlight Archive #3          Fantasy, Science Fiction & Fantasy, Fict  -> vol 3
+        2466  Iron Flame                                     The Empyrean #2                    Fantasy, Romantasy, Romance  -> vol 2
+        2412  A Dance with Dragons                           A Song of Ice and Fire #5          Fantasy, Fiction, Adventure  -> vol 5
+        2356  Carl's Doomsday Scenario                       Dungeon Crawler Carl #2            Fantasy, litrpg, Science Fiction  -> vol 2
+        2338  Morning Star                                   Red Rising Saga #3                 Science Fiction, Fantasy, Fiction  -> vol 3
+        2314  A Court of Wings and Ruin                      A Court of Thorns and Roses #3     Fantasy, Young Adult, Romance  -> vol 3
+        2210  The Sea of Monsters                            Percy Jackson and the Olympians #2 Fantasy, Fiction, Young Adult  -> vol 2
+        2194  Dune Messiah                                   Dune #2                            Science Fiction, Fiction, Fantasy  -> vol 2
+        2174  Rogue Protocol                                 The Murderbot Diaries #3           Science Fiction, Fiction, Fantasy  -> vol 3
+        2019  The Return of the King                         The Lord of the Rings #3           Fantasy, Classics, Adventure  -> vol 3
+        1973  The Titan's Curse                              Percy Jackson and the Olympians #3 Fantasy, Fiction, Young Adult  -> vol 3
+        1971  The Dungeon Anarchist's Cookbook               Dungeon Crawler Carl #3            Fantasy, litrpg, Science Fiction  -> vol 3
+        1959  Caliban's War                                  The Expanse #2                     Science Fiction, Fantasy, Sci-fi  -> vol 2
+        1932  Exit Strategy                                  The Murderbot Diaries #4           Science Fiction, Fiction, Space  -> vol 4
+        1931  Rhythm of War                                  The Stormlight Archive #4          Fantasy, Science Fiction & Fantasy, Fict  -> vol 4
+        1902  The Dark Forest                                Remembrance of Earth's Past #2     Science Fiction, Fiction, Fantasy  -> vol 2
+        1883  The Battle of the Labyrinth                    Percy Jackson and the Olympians #4 Fantasy, Young Adult, Fiction  -> vol 4
+        1836  The Last Olympian                              Percy Jackson and the Olympians #5 Fantasy, Young Adult, Fiction  -> vol 5
+        1833  New Moon                                       The Twilight Saga #2               Romance, Fiction, Fantasy  -> vol 2
+        1792  Crown of Midnight                              Throne of Glass #2                 Fantasy, Romance, Young Adult  -> vol 2

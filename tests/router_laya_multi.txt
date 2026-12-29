@@ -1,0 +1,84 @@
+﻿laya loaded in 42s
+router: laya-multi   requests: 57   695.95 ms per request
+
+1. ACCURACY  15/57 = 26%   unsure: 0 (0%)
+   open          0/6   ......
+   more_like     2/10  ##........
+   mood          0/10  ..........
+   filtered      5/7   #####..
+   explain       4/6   ####..
+   compare       1/5   #....
+   cross_tab     1/7   #......
+   unsupported   2/6   ##....
+
+1b. UNSURE THRESHOLD (answer only when confidence >= t; else the agent asks)
+    t      answered   right of answered   wrong (sent down the wrong path)
+    0.0    57/57     15/57  =  26%      42
+    0.3    22/57      9/22  =  41%      13
+    0.4    12/57      6/12  =  50%      6
+    0.5     7/57      4/7   =  57%      3
+    0.6     4/57      3/4   =  75%      1
+    0.7     2/57      2/2   = 100%      0
+    0.8     2/57      2/2   = 100%      0
+    0.9     1/57      1/1   = 100%      0
+    mean confidence: right 0.40, wrong 0.23
+
+2. CONFUSION (rows = expected, columns = routed)
+                  open   more   filt   expl   comp  cross  unsup
+   open              .      1      2      1      .      .      2
+   more_like         1      2      .      .      2      .      5
+   mood              2      1      1      .      .      .      6
+   filtered          1      .      5      .      .      .      1
+   explain           .      .      .      4      .      .      2
+   compare           .      .      .      .      1      .      4
+   cross_tab         1      1      .      .      2      1      2
+   unsupported       2      1      .      1      .      .      2
+
+3. MISSES
+   #1   what should I read next?                             want open        got explain     0.15 [laya (multilingual)]
+   #2   surprise me                                          want open        got unsupported 0.09 [laya (multilingual)]
+   #3   give me a must-read list                             want open        got filtered    0.21 [laya (multilingual)]
+   #4   i'm bored, recommend me a book                       want open        got unsupported 0.14 [laya (multilingual)]
+   #5   anything good for me?                                want open        got more_like   0.13 [laya (multilingual)]
+   #6   whats next on my list                                want open        got filtered    0.49 [laya (multilingual)]
+   #7   more like The Ax                                     want more_like   got compare     0.18 [laya (multilingual)]
+   #9   books like the silent patint                         want more_like   got unsupported 0.33 [laya (multilingual)]
+   #11  palaxe of illusion vibes                             want more_like   got unsupported 0.26 [laya (multilingual)]
+   #12  if i liked god of small thi fs what else would i lik want more_like   got compare     0.17 [laya (multilingual)]
+   #13  more agatha cristie please                           want more_like   got open        0.09 [laya (multilingual)]
+   #14  books in the vein of Kitchen Confidential            want more_like   got unsupported 0.25 [laya (multilingual)]
+   #15  Philospher's stone but for adults                    want more_like   got unsupported 0.39 [laya (multilingual)]
+   #16  like How to Kidnap the Rich and The Ax               want more_like   got unsupported 0.11 [laya (multilingual)]
+   #17  something cozy and warm                              want mood        got open        0.12 [laya (multilingual)]
+   #18  a dark, tense thriller                               want mood        got unsupported 0.05 [laya (multilingual)]
+   #19  I want a funny book                                  want mood        got more_like   0.31 [laya (multilingual)]
+   #20  cozy fantasy with found family                       want mood        got unsupported 0.11 [laya (multilingual)]
+   #21  a slow literary novel about grief                    want mood        got filtered    0.08 [laya (multilingual)]
+   #22  short punchy noir with a cynical narrator            want mood        got unsupported 0.17 [laya (multilingual)]
+   #23  a memoir by a comedian                               want mood        got open        0.11 [laya (multilingual)]
+   #24  satire about office life                             want mood        got unsupported 0.14 [laya (multilingual)]
+   #25  something hopeful, I've had a rough week             want mood        got unsupported 0.39 [laya (multilingual)]
+   #26  hard sci fi about first contact                      want mood        got unsupported 0.34 [laya (multilingual)]
+   #27  anything published after 2015                        want filtered    got unsupported 0.62 [laya (multilingual)]
+   #30  something from the 90s                               want filtered    got open        0.11 [laya (multilingual)]
+   #35  why is The Nothing Man on my list                    want explain     got unsupported 0.46 [laya (multilingual)]
+   #36  what made you pick how to get away with murder       want explain     got unsupported 0.22 [laya (multilingual)]
+   #40  Tomb of Sand or The Nothing Man, which first?        want compare     got unsupported 0.30 [laya (multilingual)]
+   #41  should I read Maximum City or Sacred Games           want compare     got unsupported 0.49 [laya (multilingual)]
+   #43  which is better for me, The Sea or The White Book?   want compare     got unsupported 0.15 [laya (multilingual)]
+   #44  Legends & Lattes or The House in the Cerulean Sea fo want compare     got unsupported 0.09 [laya (multilingual)]
+   #45  books for someone who loves heist films              want cross_tab   got unsupported 0.55 [laya (multilingual)]
+   #47  books like Zindagi Na Milegi Dobara                  want cross_tab   got compare     0.11 [laya (multilingual)]
+   #48  I liked Gangs of Wasseypur, any books with that ener want cross_tab   got more_like   0.11 [laya (multilingual)]
+   #49  books similar to the shows I watch                   want cross_tab   got compare     0.57 [laya (multilingual)]
+   #50  dil dhadakne fo type books                           want cross_tab   got open        0.18 [laya (multilingual)]
+   #51  lapata ladies but as a book                          want cross_tab   got unsupported 0.12 [laya (multilingual)]
+   #52  what's the weather in Vancouver                      want unsupported got open        0.15 [laya (multilingual)]
+   #53  write me a poem about books                          want unsupported got open        0.25 [laya (multilingual)]
+   #54  recommend a good movie                               want unsupported got explain     0.07 [laya (multilingual)]
+   #56  add Piranesi to my ratings                           want unsupported got more_like   0.37 [laya (multilingual)]
+
+4. CONSTRAINTS (parse_constraints, exact match; requests with none expected must parse none)
+   57/57 exact
+
+5. TITLES: skipped (add --catalogue)

@@ -1,0 +1,67 @@
+﻿laya loaded in 49s
+router: laya   requests: 57   1411.56 ms per request
+
+1. ACCURACY  32/57 = 56%   unsure: 0 (0%)
+   open          3/6   ###...
+   more_like     6/10  ######....
+   mood          3/10  ###.......
+   filtered      5/7   #####..
+   explain       6/6   ######
+   compare       2/5   ##...
+   cross_tab     2/7   ##.....
+   unsupported   5/6   #####.
+
+1b. UNSURE THRESHOLD (answer only when confidence >= t; else the agent asks)
+    t      answered   right of answered   wrong (sent down the wrong path)
+    0.0    57/57     32/57  =  56%      25
+    0.3    26/57     20/26  =  77%      6
+    0.4    21/57     17/21  =  81%      4
+    0.5    15/57     14/15  =  93%      1
+    0.6    13/57     12/13  =  92%      1
+    0.7    11/57     10/11  =  91%      1
+    0.8    10/57      9/10  =  90%      1
+    0.9     5/57      5/5   = 100%      0
+    mean confidence: right 0.52, wrong 0.23
+
+2. CONFUSION (rows = expected, columns = routed)
+                  open   more   mood   filt   expl   comp  cross  unsup
+   open              3      .      .      .      .      .      .      3
+   more_like         1      6      1      .      .      1      .      1
+   mood              4      .      3      .      .      .      .      3
+   filtered          1      .      .      5      .      .      .      1
+   explain           .      .      .      .      6      .      .      .
+   compare           3      .      .      .      .      2      .      .
+   cross_tab         3      .      1      .      .      .      2      1
+   unsupported       .      .      1      .      .      .      .      5
+
+3. MISSES
+   #2   surprise me                                          want open        got unsupported 0.18 [laya (english)]
+   #5   anything good for me?                                want open        got unsupported 0.42 [laya (english)]
+   #6   whats next on my list                                want open        got unsupported 0.34 [laya (english)]
+   #9   books like the silent patint                         want more_like   got compare     0.40 [laya (english)]
+   #11  palaxe of illusion vibes                             want more_like   got mood        0.82 [laya (english)]
+   #13  more agatha cristie please                           want more_like   got unsupported 0.09 [laya (english)]
+   #15  Philospher's stone but for adults                    want more_like   got open        0.21 [laya (english)]
+   #19  I want a funny book                                  want mood        got unsupported 0.17 [laya (english)]
+   #20  cozy fantasy with found family                       want mood        got open        0.14 [laya (english)]
+   #21  a slow literary novel about grief                    want mood        got unsupported 0.17 [laya (english)]
+   #22  short punchy noir with a cynical narrator            want mood        got open        0.19 [laya (english)]
+   #23  a memoir by a comedian                               want mood        got open        0.20 [laya (english)]
+   #24  satire about office life                             want mood        got unsupported 0.16 [laya (english)]
+   #26  hard sci fi about first contact                      want mood        got open        0.10 [laya (english)]
+   #30  something from the 90s                               want filtered    got open        0.13 [laya (english)]
+   #33  my list but without the fantasy                      want filtered    got unsupported 0.35 [laya (english)]
+   #41  should I read Maximum City or Sacred Games           want compare     got open        0.20 [laya (english)]
+   #42  piranesi vs jonathan strange                         want compare     got open        0.16 [laya (english)]
+   #44  Legends & Lattes or The House in the Cerulean Sea fo want compare     got open        0.15 [laya (english)]
+   #45  books for someone who loves heist films              want cross_tab   got open        0.11 [laya (english)]
+   #47  books like Zindagi Na Milegi Dobara                  want cross_tab   got open        0.16 [laya (english)]
+   #48  I liked Gangs of Wasseypur, any books with that ener want cross_tab   got mood        0.49 [laya (english)]
+   #50  dil dhadakne fo type books                           want cross_tab   got unsupported 0.11 [laya (english)]
+   #51  lapata ladies but as a book                          want cross_tab   got open        0.20 [laya (english)]
+   #53  write me a poem about books                          want unsupported got mood        0.12 [laya (english)]
+
+4. CONSTRAINTS (parse_constraints, exact match; requests with none expected must parse none)
+   57/57 exact
+
+5. TITLES: skipped (add --catalogue)

@@ -34,6 +34,11 @@ v9: book_series.parquet (Hardcover series + position per book, from
     started. Safe to upload before the app.py push: the live Space only
     reads it once the pushed app.py names B_SERIES. A missing file = the
     rule falls back to title / subtitle markers.
+v10: movie_faiss_bge_qwen_cat50.index (films on BGE-M3 + Qwen3-4B side by
+    side, 2,048 numbers, ~1 GB). Upload BEFORE pushing the app.py that names
+    it in M_FAISS. The .npy stays local: the Space reads vectors from the
+    index. The old movie_faiss_bgem3_v3_kw2.index stays on the repo (the
+    agents use it for free-text film search, and it is the rollback).
 """
 import re
 import sys
@@ -136,6 +141,9 @@ FILES = [
     # Book rules (Nov 21): series + position, read by B_SERIES. Upload BEFORE
     # pushing the app.py that has the book rules.
     "book_series.parquet",
+    # Films on bge_qwen_cat50 (Dec 2026). Index only, ~1 GB. Upload BEFORE
+    # pushing the app.py whose M_FAISS names it.
+    "movie_faiss_bge_qwen_cat50.index",
     # --- tv ---
     # "tv_corpus.parquet",
     # "tv_tags.parquet",                    # keyword-derived, 49.9% coverage

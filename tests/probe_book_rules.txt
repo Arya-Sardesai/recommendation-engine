@@ -1,0 +1,265 @@
+﻿corpus: books_v2_hc4.parquet  rows 86,081
+columns: book_id, slug, title, subtitle, description, primary_author, genres, moods, tags, publication_year, release_date, num_pages, average_rating, ratings_count, users_count, image_url, source, work_id
+source counts: {'hardcover': 74062, 'hardcover+goodreads_dump_2017': 12, 'targeted_authors': 882, 'award_books': 3458, 'gbooks_blurb': 7667}
+forms file columns: ['book_id', 'form']  rows 74,332
+work_id: 86,081 rows filled (100%)
+
+====================================================================================================
+NAMED CASES
+====================================================================================================
+
+### A Desolation Called Peace  [B3 series: Teixcalaan 2 (Wayne rejected)]
+   id 1377550  work 1377550  src hardcover  ratings 493  avg 4.27789046653144  year 2021.0
+     title:    A Desolation Called Peace
+     author:   Arkady Martine   form: novel
+     genres:   ['Science Fiction', 'Fiction', 'Science Fiction & Fantasy', 'Military', 'Space Opera']
+     desc:     An alien armada lurks on the edges of Teixcalaanli space. No one can communicate with it, no one can destroy it, and Fleet Captain Nine Hibiscus is running out of options.  In a desperate attempt at diplomacy with the mysterious invaders, the fleet captain has
+
+### The Fall of Hyperion  [B3 series: Hyperion 2 (Wayne rejected)]
+   id 369986  work 369986  src hardcover  ratings 1125  avg 4.193333333333333  year 1989.0
+     title:    The Fall of Hyperion
+     author:   Dan Simmons   form: novel
+     genres:   ['Science Fiction']
+     desc:     The mysterious Time Tombs are opening and the Shrike that has risen from them may well control the fate of all mankind. The Ousters are laying seige to the Hegemony of Man and the AIs we created have turned against us to build the Ultimate Intelligence: God. T
+
+### Children of Memory  [B3 series: Children of Time 3 (Wayne's list)]
+   id 584791  work 584791  src hardcover  ratings 447  avg 3.994407158836689  year 2022.0
+     title:    Children of Memory
+     author:   Adrian Tchaikovsky   form: novel
+     genres:   ['Science Fiction', 'Space', 'Fiction', 'Aliens', 'Adventure', 'Fantasy', 'science fiction fantasy', 'speculative fiction', 'Epic Fantasy', 'Fiction & Literature']
+     desc:     From the acclaimed, award-winning author of Children of Time comes an unparalleled narrative of alien contact and human discovery in this follow-up to Children of Ruin.
+
+### Foundation and Empire  [B3 series: Foundation 2 (Nakadi rejected)]
+   id 347189  work 347189  src hardcover  ratings 1295  avg 4.1  year 1952.0
+     title:    Foundation and Empire
+     subtitle: Fondation et Empire
+     author:   Isaac Asimov   form: novel
+     genres:   ['Science Fiction', 'Fantasy', 'Fiction', 'Fantasy fiction', 'War', 'Dystopian', 'Life on other planets', 'Classique', 'Audio book', 'Religion']
+     desc:     Led by its founding father, the psychohistorian Hari Seldon, and utilizing science and technology, the Foundation survived the greed and barbarism of its neighboring warrior-planets. Now cleverness and courage may not be enough. For the EmpireΓÇöthe mightiest fo
+
+### Morning Star  [B3 series: Red Rising 3 (Nakadi rejected)]
+   id 427456  work 427456  src hardcover  ratings 2338  avg 4.439264328485885  year 2016.0
+     title:    Morning Star
+     subtitle: Book III of the Red Rising Trilogy
+     author:   Pierce Brown   form: novel
+     genres:   ['Science Fiction', 'Fantasy', 'Fiction', 'Young Adult', 'Dystopian', 'adult', 'Dystopia', 'science-fiction', 'Space', 'Arts & Entertainment']
+     desc:     Darrow would have lived in peace, but his enemies brought him war. The Gold overlords demanded his obedience, hanged his wife, and enslaved his people. But Darrow is determined to fight back. Risking everything to transform himself and breach Gold society, Dar
+
+### False Gods  [B3 series: Horus Heresy 2 (Nakadi rejected)]
+   id 482083  work 482083  src hardcover  ratings 200  avg 3.965  year 9.0
+     title:    False Gods
+     subtitle: The Horus Heresy, Book 2
+     author:   Graham McNeill   form: novel
+     genres:   ['Science Fiction', 'Fantasy', 'War', 'Space', 'Civil war', 'Military', 'Science Fiction & Fantasy', 'Adventure', 'Fiction', 'Dystopian']
+     desc:     The Great Crusade that has taken humanity into the stars continues. The Emperor of mankind has handed the reins of command to his favoured son, the Warmaster Horus. Yet all is not well in the armies of the Imperium. Horus is still battling against the jealousy
+
+### Disquiet Gods  [B3 series: Sun Eater (Nakadi rejected)]
+   id 896596  work 896596  src hardcover  ratings 173  avg 4.465317919075145  year 2024.0
+     title:    Disquiet Gods
+     subtitle: The Sun Eater: Book Six
+     author:   Christopher Ruocchio   form: novel
+     genres:   ['Science Fiction', 'Fantasy', 'Space Opera', 'Adventure', 'War', 'Fiction', 'Aliens', 'Space']
+     desc:     The end is nigh.   It has been nearly two hundred years since Hadrian Marlowe assaulted the person of the Emperor and walked away from war. From his Empire. His duty. From the will and service of the eldritch being known only as the Quiet. The galaxy lies in t
+
+### Kingdoms of Death  [B3 series: Sun Eater (Nakadi rejected)]
+   id 506931  work 506931  src hardcover  ratings 237  avg 4.3734177215189876  year 2022.0
+     title:    Kingdoms of Death
+     subtitle: The Sun Eater: Book Four
+     author:   Christopher Ruocchio   form: novel
+     genres:   ['Science Fiction', 'Fantasy', 'Aliens', 'Adventure', 'Space', 'War', 'Fiction']
+     desc:     Hadrian Marlowe is trapped.  For nearly a century, he has been a guest of the Emperor, forced into the role of advisor, a prisoner of his own legend. But the war is changing. Mankind is losing.  The Cielcin are spilling into human space from the fringes, picki
+
+### He Who Fights with Monsters 7  [B3 series (Nakadi rejected)]
+   id 567927  work 567927  src hardcover  ratings 212  avg 4.2924528301886795  year 2022.0
+     title:    He Who Fights with Monsters 7
+     subtitle: A LitRPG Adventure
+     author:   Shirtaloon   form: novel
+     genres:   ['litrpg', 'Fantasy', 'Science Fiction', 'Epic', 'Action & Adventure']
+     desc:     Jason arrives at a kingdom in peril and he's surprised to discover that it's not his job to save it.  With the authorities fulfilling their responsibilities (for once), he looks forward to some quiet time to rest and recuperate.  The locals might not find ceas
+
+### The Soldiers of Halla  [B3 series: Pendragon 10 (Atharv rejected)]
+   id 55131  work 55131  src hardcover  ratings 62  avg 4.153225806451613  year 2009.0
+     title:    The Soldiers of Halla
+     author:   D. J. MacHale   form: novel
+     genres:   ['Fantasy', 'Young Adult', 'Adventure', 'Science Fiction', 'War', 'Dystopian', 'Juvenile Fiction', 'Fiction']
+     desc:     *It has all been leading to this.*
+ Every victory. Every loss. All the thrills and sadness; the hope and despair. Bobby Pendragon's heart-pounding journey through time and space has brought him to this epic moment. He and his fellow Travelers must join forces 
+
+### Spook's: Alice  [B3 series: Spook's (Atharv rejected)]
+   id 1081973  work 1081973  src hardcover  ratings 23  avg 3.891304347826087  year 2013.0
+     title:    Spook's: Alice
+     subtitle: Alice
+     author:   Joseph Delaney   form: novel
+     genres:   ['Fantasy', 'Young Adult', 'Adventure', 'Good and evil', 'Juvenile Fiction', 'English', 'Fantasy & Science fiction']
+     desc:     Over the years, Alice has fought evil side by side with the Spook and his apprentice, Thomas Ward. But now Alice is alone ΓÇô in the realm of the dark. And the creatures she has helped to banish there, now have the chance to take their revenge. Alice must seek t
+
+### Manacled  [B4 fan fiction (Olivia rejected)]
+   id 531720  work 531720  src hardcover  ratings 246  avg 4.469512195121951  year 2019.0
+     title:    Manacled
+     author:   SenLinYu   form: novel
+     genres:   ['Fantasy', 'Fiction', 'Romance', 'Fanfiction', 'War', 'Dystopian']
+     desc:     Harry Potter is dead. In the aftermath of the war, in order to strengthen the might of the magical world, Voldemort enacts a repopulation effort. Hermione Granger has an Order secret, lost but hidden in her mind, so she is sent as an enslaved surrogate to the 
+
+### All The Young Dudes  [B4 fan fiction (Atharv rejected)]
+   id 548918  work 548918  src hardcover  ratings 83  avg 4.626506024096385  year 2017.0
+     title:    All The Young Dudes
+     subtitle: Years 1 - 4
+     author:   MsKingBean89   form: novel
+     genres:   ['Fantasy', 'Young Adult', 'Adventure', 'LGBTQ']
+     desc:     Remus Lupin has always known he was different. Growing up overlooked, unwanted, and carrying secrets he can never escape, he learns early that the world is not kind to people like him.  Everything changes when he arrives at Hogwarts School of Witchcraft and Wi
+
+### The Archer  [B5 translator as author (from The Alchemist)]
+   id 473807  work 473807  src hardcover  ratings 38  avg 3.486842105263158  year 2003.0
+     title:    The Archer
+     author:   Margaret Jull Costa   form: novella
+     genres:   ['Fiction', 'Classics', 'Archery']
+     desc:     From the #1 best-selling author of The Alchemist comes an inspiring story about a young man seeking wisdom from an elder, and the practical lessons imparted along the way. Includes stunning illustrations by Christoph Niemann. ΓÇ£A novelist who writes in a univer
+
+### The Alchemist  [B5: who is the author on each row]
+   id 337236  work 337236  src hardcover  ratings 3633  avg 3.551059730250482  year 1988.0
+     title:    The Alchemist
+     subtitle: A Fable About Following Your Dream
+     author:   Paulo Coelho   form: novel
+     genres:   ['Fiction', 'Fantasy', 'Philosophy', 'Classics', 'Literary Fiction', 'Adventure', 'Religion & Spirituality', 'Personal Growth', 'Business', 'Historical Fiction']
+     desc:     Combining magic, mysticism, wisdom and wonder into an inspiring tale of self-discovery, The Alchemist has become a modern classic, selling millions of copies around the world and transforming the lives of countless readers across generations.  Paulo Coelho's m
+     same title: id 708945  The Alchemist  /  H. P. Lovecraft  work 708945
+     same title: id 468760  The Alchemist  /  Paolo Bacigalupi  work 468760
+     same title: id 2413674  The Alchemist (Book 3)  /  Roman Romanovich  work 2413674
+   id 708945  work 708945  src hardcover  ratings 40  avg 3.125  year 1916.0
+     title:    The Alchemist
+     author:   H. P. Lovecraft   form: novel
+     genres:   ['Fantasy', 'Classics', 'Science Fiction', 'Young Adult', 'Dystopian']
+     desc:     he story is recounted by the protagonist, Count Antoine de C-, in the first person. Hundreds of years ago, Antoine's noble ancestor was responsible for the death of a dark wizard, Michel Mauvais. The wizard's son, Charles le Sorcier, swore revenge on not only 
+     same title: id 337236  The Alchemist  /  Paulo Coelho  work 337236
+     same title: id 468760  The Alchemist  /  Paolo Bacigalupi  work 468760
+     same title: id 2413674  The Alchemist (Book 3)  /  Roman Romanovich  work 2413674
+   id 468760  work 468760  src hardcover  ratings 39  avg 3.641025641025641  year 2010.0
+     title:    The Alchemist
+     author:   Paolo Bacigalupi   form: novel
+     genres:   ['Fantasy', 'Science fiction', 'Young Adult', 'Dystopian', 'Alchemists', 'Magic', 'Fiction']
+     desc:     "In the beleaguered city of Khaim, a lone alchemist seeks a solution to a deadly threat....Every time a spell is cast, a bit of bramble sprouts, sending up tangling vines, bloody thorns, and threatening a poisonous sleep"--From publisher's description on jacke
+     same title: id 337236  The Alchemist  /  Paulo Coelho  work 337236
+     same title: id 708945  The Alchemist  /  H. P. Lovecraft  work 708945
+     same title: id 2413674  The Alchemist (Book 3)  /  Roman Romanovich  work 2413674
+   id 2413674  work 2413674  src hardcover  ratings 6  avg 4.166666666666667  year 2024.0
+     title:    The Alchemist (Book 3)
+     subtitle: A Portal Progression Fantasy Series
+     author:   Roman Romanovich   form: novel
+     genres:   ['Epic', 'superhero', 'Paranormal', 'alternate history', 'Fantasy', 'Young Adult']
+     desc:     So far, Edgar has proven successful in integrating into his new surroundings, learning, and enhancing his quality of life. Despite his best efforts to stay off the radar and keep his talents a secret, he still needs to survive in a world full of unexpected dan
+     same title: id 337236  The Alchemist  /  Paulo Coelho  work 337236
+     same title: id 708945  The Alchemist  /  H. P. Lovecraft  work 708945
+     same title: id 468760  The Alchemist  /  Paolo Bacigalupi  work 468760
+
+### Cinema Speculation  [B2 other editions (Nakadi)]
+   id 637183  work 637183  src hardcover  ratings 54  avg 3.898148148148148  year 2022.0
+     title:    Cinema Speculation (audiobook)
+     author:   Edoardo Ballerini   form: essays
+     genres:   ['Biography & Autobiography']
+     desc:     Quentin Tarantino geh├╢rt nicht nur zu den ber├╝hmtesten Filmemachern der Gegenwart, sondern ist wohl auch der mitrei├ƒendste Filmliebhaber der Welt. Jahrelang hat er in Interviews davon gesprochen, dass er eines Tages B├╝cher ├╝ber Filme schreiben wird. Jetzt, mit
+     same title: id 1750914  Cinema Speculation  /  Quentin Tarantino  work 1750914
+   id 1750914  work 1750914  src hardcover  ratings 9  avg 3.7222222222222223  year 2022.0
+     title:    Cinema Speculation
+     author:   Quentin Tarantino   form: criticism
+     genres:   []
+     desc:     In addition to being among the most celebrated of contemporary filmmakers, Quentin Tarantino is possibly the most joyously infectious movie lover alive. For years he has touted in interviews his eventual turn to writing books about films. Now, with CINEMA SPEC
+     same title: id 637183  Cinema Speculation (audiobook)  /  Edoardo Ballerini  work 637183
+
+### Dune: The Graphic Novel  [B2 other editions (Nakadi)]
+   id 428649  work 428649  src hardcover  ratings 62  avg 3.8306451612903225  year 1965.0
+     title:    Dune: The Graphic Novel, Book 1
+     subtitle: The Graphic Novel, Book 1
+     author:   Brian Herbert   form: graphic-novel
+     genres:   ['Classics', 'Fantasy', 'Young Adult', 'Adventure', 'Science Fiction', 'Space', 'Comics', 'War', 'Dystopian', 'Dune (Imaginary place)']
+     desc:     "Dune, Frank Herbert's epic science-fiction masterpiece set in the far future amidst a sprawling feudal interstellar society, tells the story of Paul Atreides as he and his family accept control of the desert planet Arrakis. A stunning blend of adventure and m
+   id 1496426  work 1496426  src hardcover  ratings 23  avg 3.869565217391304  year 2022.0
+     title:    Dune: The Graphic Novel, Book 2: MuadΓÇÖDib
+     subtitle: The Graphic Novel, Book 2: MuadΓÇÖDib
+     author:   Brian Herbert   form: graphic-novel
+     genres:   ['Science Fiction', 'Adventure', 'Fiction', 'Classics', 'Comics & Graphic Novels', 'Graphic Novels', 'Comics & Graphic Novel', 'Fantasy', 'Young Adult', 'Comics']
+     desc:     In DUNE: The Graphic Novel, Book 2: MuadΓÇÖDib, the second of three volumes adapting Frank HerbertΓÇÖs Dune, young Paul Atreides and his mother, the lady Jessica, find themselves stranded in the deep desert of Arrakis. Betrayed by one of their own and destroyed by
+   id 1496474  work 1496474  src hardcover  ratings 11  avg 4.181818181818182  year 2024.0
+     title:    Dune: The Graphic Novel, Book 3: The Prophet
+     subtitle: The Graphic Novel, Book 3: The Prophet
+     author:   Brian Herbert   form: graphic-novel
+     genres:   ['Fiction', 'Graphic Novels']
+     desc:     The highly anticipated finale of the graphic novel adaptation of Frank Herbert's 1965 novel Dune comes to an epic conclusion in Dune: The Graphic Novel, Book 3: The Prophet.  The final battle for Arrakis is swiftly approaching. Paul Atriedes has accepted his r
+
+### Dune  [B2: the rated book]
+   id 312460  work 312460  src hardcover  ratings 6184  avg 4.321393919793014  year 1965.0
+     title:    Dune
+     subtitle: Book One in the Dune Chronicles
+     author:   Frank Herbert   form: novel
+     genres:   ['Science Fiction', 'Fiction', 'Fantasy', 'Classics', 'Adventure', 'Space Opera', 'Sci-fi', 'Science Fiction & Fantasy', 'Dystopian', 'Audiobook']
+     desc:     Set on the desert planet Arrakis, Dune is the story of the boy Paul Atreides, heir to a noble family tasked with ruling an inhospitable world where the only thing of value is the ΓÇ£spiceΓÇ¥ melange, a drug capable of extending life and enhancing consciousness. Co
+
+### Children of Time  [B3: book 1 present?]
+   id 427553  work 427553  src hardcover  ratings 1901  avg 4.2914255654918465  year 2013.0
+     title:    Children of Time
+     author:   Adrian Tchaikovsky   form: novel
+     genres:   ['Science Fiction', 'Fiction', 'Fantasy', 'Space', 'Science Fiction & Fantasy', 'Space Opera', 'Aliens', 'First contact', 'Science Fiction & Fantasy:Fantasy', 'Hard Science Fiction']
+     desc:     Adrian Tchaikovsky's Arthur C. Clarke Award-winning novel Children of Time is the epic story of humanity's battle for survival on a terraformed planet.  The last remnants of the human race left a dying Earth, desperate to find a new home among the stars. Follo
+
+### Red Rising  [B3: book 1 present?]
+   id 427473  work 427473  src hardcover  ratings 3902  avg 4.183623782675551  year 2014.0
+     title:    Red Rising
+     subtitle: Sons of Ares #1
+     author:   Pierce Brown   form: novel
+     genres:   ['Science Fiction', 'Dystopian', 'Fiction', 'Fantasy', 'Science Fiction & Fantasy', 'Adventure', 'Young Adult', 'War', 'Space', 'Dystopia']
+     desc:     ΓÇ£I live for you,ΓÇ¥ I say sadly. Eo kisses my cheek. ΓÇ£Then you must live for more.ΓÇ¥  Darrow is a Red, a member of the lowest caste in the color-coded society of the future. Like his fellow Reds, he works all day, believing that he and his people are making the s
+     same title: id 1229337  Red Rising (1 of 2) [Dramatized Adaptation]  /  Pierce Brown  work 1229337
+     same title: id 2041212  Red Rising (2 of 2) [Dramatized Adaptation]  /  Stephanie N├⌐meth-Parker  work 2041212
+   id 1229337  work 1229337  src hardcover  ratings 8  avg 4.625  year 2023.0
+     title:    Red Rising (1 of 2) [Dramatized Adaptation]
+     subtitle: Book I of the Red Rising Saga
+     author:   Pierce Brown   form: novel
+     genres:   ['Dystopian', 'Science Fiction', 'Fantasy']
+     desc:     Darrow is a Red, a member of the lowest caste in the color-coded society of the future. Like his fellow Reds, he works all day, believing that he and his people are making the surface of Mars livable for future generations. Yet he toils willingly, trusting tha
+     same title: id 427473  Red Rising  /  Pierce Brown  work 427473
+     same title: id 2041212  Red Rising (2 of 2) [Dramatized Adaptation]  /  Stephanie N├⌐meth-Parker  work 2041212
+   id 2041212  work 2041212  src hardcover  ratings 11  avg 4.2727272727272725  year 2023.0
+     title:    Red Rising (2 of 2) [Dramatized Adaptation]
+     author:   Stephanie N├⌐meth-Parker   form: novel
+     genres:   ['Fantasy', 'Dystopian', 'Science Fiction', 'Space']
+     desc:     Darrow is a Red, a member of the lowest caste in the color-coded society of the future. Like his fellow Reds, he works all day, believing that he and his people are making the surface of Mars livable for future generations. Yet he toils willingly, trusting tha
+     same title: id 427473  Red Rising  /  Pierce Brown  work 427473
+     same title: id 1229337  Red Rising (1 of 2) [Dramatized Adaptation]  /  Pierce Brown  work 1229337
+
+====================================================================================================
+SERIES MARKERS (catalogue-wide)
+====================================================================================================
+   title     hash number                 258   e.g. ['Watchmen #1: At Midnight, All the Agents...', 'Saga #1', '#2 There Is No Devil', 'Ms. Marvel (2014-2015) #1']
+   title     (Series, #n)                 58   e.g. ["Shaman's Revenge (The Way of the Shaman: Book #6) LitRPG Series", 'The Thirteenth Hour (The Cruel Gods, #1)', 'Awaken Online: Inferno (Tarot #3)', 'Awaken Online: Flame (Tarot #2)']
+   title     Book / Volume / Vol. n    5,031   e.g. ['Heartstopper: Volume One', 'Saga, Vol. 1', 'Heartstopper: Volume Two', 'The Sandman, Vol. 1: Preludes & Nocturnes']
+   title     ends with a number        3,806   e.g. ['Saga, Vol. 1', 'The Woman In Cabin 10', 'The Crying of Lot 49', 'Saga, Vol. 2']
+   subtitle  hash number                 194   e.g. ['Sons of Ares #1', 'Body Work, #1', 'Hardcover Gift Set #3', 'Boys of Tommen #2']
+   subtitle  (Series, #n)                  4   e.g. ['A Graphic Novel (Dog Man #4): From the Creator of Captain Underpants', 'A Graphic Novel (Cat Kid Comic Club #1): From the Creator of Dog Man', 'For Whom the Ball Rolls: A Graphic Novel (Dog Man #7): From the Creator of Captain Underpants', "An Afk Book (Five Nights at Freddy's Graphic Novel #2): Volume 2"]
+   subtitle  Book / Volume / Vol. n    1,776   e.g. ['Book One in the Dune Chronicles', "Hitchhiker's Guide to the Galaxy Book 1 42nd Anniversary Edition", 'The Lord of the Rings: Part One', 'The Graphic Novel: Volume One']
+   subtitle  ends with a number        1,622   e.g. ['Band 1', 'Bk. 1', 'The Expanse, Book 1', 'Los Cantos de Hyperion - 1']
+   desc      second/third... in the    1,316   e.g. ['Catching Fire', 'The Lion, the Witch and the Wardrobe', 'Oathbringer', 'A Court of Wings and Ruin']
+   desc      sequel to                   668   e.g. ['Rhythm of War', 'New Moon', 'The Obelisk Gate', 'Dark Age']
+   desc      book two/2 of               617   e.g. ["The Butcher's Masquerade", 'The Great Hunt', 'The Dragon Reborn', 'Siege and Storm']
+
+====================================================================================================
+FAN FICTION MARKERS
+====================================================================================================
+   genre label: 11 books   e.g. ['Wicked: The Life and Times of the Wicked Witch of the West', 'One Last Stop', 'Carry On', 'Heated Rivalry', 'Game Changer', 'Manacled', 'Tough Guy', 'Harry Potter and the Methods of Rationality']
+   labels: [('Fanfiction', 5), ('FanFic/Trashy.Heated Rivalry', 4), ('FanFic/Trashy', 2)]
+   description mentions: 44   e.g. ['Fangirl', 'Loveless', 'Gender Queer: A Memoir', 'Spoiler Alert', 'Harry Potter and the Methods of Rationality', 'Eliza and Her Monsters', 'The Extraordinaries', 'After']
+   form labels: [('novel', 49865), ('graphic-novel', 6019), ('memoir', 2369), ('short-stories', 2275), ('novella', 2100), ('self-help', 2000), ('reportage', 1351), ('history', 1192), ('essays', 1056), ('science-writing', 1038), ('polemic', 986), ('reference', 962), ('poetry', 578), ('philosophy', 563), ('biography', 514), ('criticism', 440), ('travel-writing', 366), ('play', 359), ('true-crime', 299)]
+
+====================================================================================================
+WORK_ID GROUPS (editions / translators)
+====================================================================================================
+   works with 2+ rows: 0 (0 rows)
+   of those, authors differ: 0
+
+====================================================================================================
+SAME NORMALISED TITLE + AUTHOR, DIFFERENT ROWS
+====================================================================================================
+   rows: 1,245   e.g. ['red rising || pierce brown', 'the lightning thief || rick riordan', 'jane eyre || charlotte bront├½', 'artificial condition || martha wells', 'lolita || vladimir nabokov', 'the strange case of dr jekyll and mr hyde || robert louis stevenson', 'stories of your life and others || ted chiang', 'a christmas carol || charles dickens']
+
+====================================================================================================
+FILES UNDER data\ WITH A 'series' FIELD
+====================================================================================================
+   none

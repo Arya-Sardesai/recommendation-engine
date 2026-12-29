@@ -362,6 +362,17 @@ def text_index(bundle):
                 f"index for 'From your films' and free-text search); download it "
                 f"from the data repo.")
         idx = ns["load_books_xm_index"]()
+    elif bundle["kind"] == "movie" and ns.get("M_XM_FAISS") and ns.get("M_XM_FAISS") != ns.get("M_FAISS"):
+        # Films moved to bge_qwen_cat50 (2,048 numbers, BGE-M3 + Qwen side by
+        # side). A BGE-M3 query is 1,024 long, so it searches the old BGE-M3
+        # film index, which app.py keeps named as M_XM_FAISS.
+        name = ns["M_XM_FAISS"]
+        path = PROCESSED_DIR / name
+        if not path.exists():
+            raise FileNotFoundError(
+                f"{path} is missing. app.py names it as M_XM_FAISS (the BGE-M3 film "
+                f"index for free-text film search); download it from the data repo.")
+        idx = ns["faiss"].read_index(str(path))
     if int(idx.ntotal) != len(bundle["df"]):
         raise RuntimeError(
             f"{bundle['kind']}: {name} has {int(idx.ntotal):,} vectors but the corpus has "
@@ -382,8 +393,8 @@ def check_query_dim(index, q):
     """Fail loudly when a query vector cannot belong to the index's space.
 
     Same dimension does not prove the same model, but a different one proves
-    a different model -- which is what the film switch to bge_qwen_cat50 will
-    do to free-text film search unless the query encoder changes with it."""
+    a different model. Films are 2,048-d since the bge_qwen_cat50 switch, so
+    free-text film search goes through text_index() (the BGE-M3 M_XM_FAISS)."""
     d = int(q.shape[-1])
     if d != int(index.d):
         raise RuntimeError(
@@ -689,9 +700,13 @@ def books_from_films(book_bundle, film_ratings, skipped=None):
     mb = load("movie")
     films, note = normalize_ratings(mb, film_ratings)
     xm = text_index(book_bundle)
-    if int(xm.d) != int(mb["index"].d):
+    # The film vectors this strip uses are the BGE-M3 ones: the old index when
+    # app.py keeps it (M_XM_FAISS), which equals the first half of the cat50
+    # vectors that the Space slices with FirstHalfVectors.
+    film_vecs = text_vectors(mb)
+    if int(text_index(mb).d) != int(xm.d):
         raise RuntimeError(
-            f"film vectors are {int(mb['index'].d)}-d but the book index "
+            f"film vectors are {int(text_index(mb).d)}-d but the book index "
             f"{book_bundle.get('text_index_file')} is {int(xm.d)}-d: different "
             f"models, so the strip would be noise.")
     call = _find_call("recommend_books_from_watching")
@@ -700,7 +715,7 @@ def books_from_films(book_bundle, film_ratings, skipped=None):
     kwargs = dict(call["literal"])
     if "skip_ids" in call["keywords"]:
         kwargs["skip_ids"] = list(skipped or [])
-    recs = fn(films, mb["df"], mb["emb"], book_bundle["df"], ns["IndexVectors"](xm), xm, **kwargs)
+    recs = fn(films, mb["df"], film_vecs, book_bundle["df"], ns["IndexVectors"](xm), xm, **kwargs)
     return recs, films, note
 
 
