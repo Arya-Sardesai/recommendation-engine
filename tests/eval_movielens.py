@@ -33,6 +33,8 @@ MODES
   award bonus sweep (needs data/processed/film_awards.parquet):
       python tests\\eval_movielens.py --ml-dir path/to/ml-25m --award-sweep --users 300 --folds 3
       python tests\\eval_movielens.py --ml-dir path/to/ml-25m --cap-sweep --users 300 --folds 3
+  film rules B7 + B8 (Dec 2026; needs hf-space\\add_film_rules.py applied):
+      python tests\\eval_movielens.py --ml-dir path/to/ml-25m --film-rules --users 300 --folds 3
   evaluate (default):
       python eval_movielens.py --ml-dir path/to/ml-25m --users 300
   tune (grid-search on tune users, validate best config on unseen test users):
@@ -595,6 +597,45 @@ def cap_sweep(users, df, embeddings, index, tags_df, recommend_movies, folds, aw
     print("MOVIE_PER_ANCHOR_CAP in app.py.")
 
 
+# Film rules from the friends' round (Dec 2026): B7 quality floor relative to
+# the anchor, B8 stand-up gate. Both only REMOVE candidates or swap specials in
+# for narrative picks, so the question is whether recall holds. Specials have
+# few votes and almost none are in the relevant set (vote_count >= MIN_VOTES),
+# so B8 mostly shows up here through what it removes.
+FILM_RULES = [
+    ("rules off",          {"quality_gap": 0.0, "standup_gate": False}),
+    ("B7 quality floor",   {"standup_gate": False}),
+    ("B8 stand-up gate",   {"quality_gap": 0.0}),
+    ("both (as patched)",  {}),
+]
+
+
+def film_rules(users, df, embeddings, index, tags_df, recommend_movies, folds, awards, ns):
+    print(f"\nFILM RULES on {len(users)} users, {folds}-fold, paired with 'rules off'.")
+    print(f"  as patched: gap {ns['MOVIE_QUALITY_GAP']}, ceiling {ns['MOVIE_QUALITY_CEIL']}, "
+          f"stand-up gate {ns['MOVIE_STANDUP_GATE']}, special vote floor {ns['MOVIE_STANDUP_MIN_VOTES']}\n")
+    rows = []
+    for name, extra in FILM_RULES:
+        params = dict(extra)
+        if awards:
+            params["awards"] = awards
+        s, n = eval_users(users, df, embeddings, index, tags_df, recommend_movies,
+                          params=params, methods=("new",), label=f"{name}: ", folds=folds)
+        rows.append((name, s["new"]))
+    print("\n" + "=" * 74)
+    print(f"{'config':<26}{'recall@10':>12}{'recall@20':>12}{'recall@50':>12}{'hit@20':>10}")
+    print("-" * 74)
+    for name, r in rows:
+        print(f"{name:<26}{r['r10'][0]:>12.4f}{r['r20'][0]:>12.4f}"
+              f"{r['r50'][0]:>12.4f}{r['hit20'][0]:>10.3f}")
+    print("=" * 74)
+    print_paired(rows, FILM_RULES[0][0], key="r20")
+    print_paired(rows, FILM_RULES[0][0], key="r50")
+    print("\nShip rule (as for the book rules): 'both' ships if its recall@20 range")
+    print("includes zero or sits above it. The friends' files already showed what")
+    print("the rules remove (tests\\test_film_rules.py).")
+
+
 def ablate(users, df, embeddings, index, tags_df, recommend_movies):
     print(f"\nABLATION on {len(users)} users — one component off per row; same "
           f"users, same splits (seeded), so rows are directly comparable.\n")
@@ -713,6 +754,8 @@ def main():
                     help="sweep the award bonus (needs data/processed/film_awards.parquet)")
     ap.add_argument("--cap-sweep", action="store_true",
                     help="picks per liked rating: 3 (shipped) vs 2 vs 1")
+    ap.add_argument("--film-rules", action="store_true",
+                    help="B7 quality floor + B8 stand-up gate, off vs on (paired)")
     ap.add_argument("--folds", type=int, default=1,
                     help="K-fold per user (each part held out once); 1 = the "
                          "original single 80/20 split. Runtime scales with K.")
@@ -749,7 +792,16 @@ def main():
         print(f"tags loaded: {tags_df.shape[0]:,} films")
 
     users, chosen = load_movielens(args.ml_dir, df, args.users, args.seed)
-    if args.cap_sweep:
+    if args.film_rules:
+        if "movie_special_mask" not in ns:
+            sys.exit("app.py has no film rules: run hf-space\\add_film_rules.py first")
+        try:
+            awards = load_award_summaries(ns, art)
+        except (Exception, SystemExit) as e:
+            print(f"  (no awards: {e})")
+            awards = None
+        film_rules(users, df, embeddings, index, tags_df, recommend_movies, args.folds, awards, ns)
+    elif args.cap_sweep:
         try:
             awards = load_award_summaries(ns, art)
         except (Exception, SystemExit) as e:
