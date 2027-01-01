@@ -1,7 +1,8 @@
 """Check the bge_qwen_cat50 film files before they go live.
 
-Run from the repo root (after promote_film_cat50.ps1 copied them):
-    python -u scripts\\check_film_cat50.py
+Run from the repo root:
+    python -u scripts\\check_film_cat50.py            (Dec 31 defaults: the v4 files)
+    python -u scripts\\check_film_cat50.py --corpus ... --new-npy ... --new-idx ... --old-idx ...
 
 Checks:
   1. alignment law: parquet rows == .npy rows == index.ntotal
@@ -18,11 +19,18 @@ import numpy as np
 import pandas as pd
 import faiss
 
+import argparse
+
 P = Path("data/processed")
-CORPUS = P / "movies_v3_meta.parquet"
-NEW_NPY = P / "movie_embeddings_bge_qwen_cat50.npy"
-NEW_IDX = P / "movie_faiss_bge_qwen_cat50.index"
-OLD_IDX = P / "movie_faiss_bgem3_v3_kw2.index"
+_ap = argparse.ArgumentParser()
+_ap.add_argument("--corpus", default=str(P / "movies_v4_meta.parquet"))
+_ap.add_argument("--new-npy", default=str(P / "movie_embeddings_bge_qwen_cat50_v4.npy"))
+_ap.add_argument("--new-idx", default=str(P / "movie_faiss_bge_qwen_cat50_v4.index"))
+_ap.add_argument("--old-idx", default=str(P / "movie_faiss_bgem3_v4_kw2.index"),
+                 help="the BGE-M3 index the first half must match")
+_a = _ap.parse_args()
+CORPUS, NEW_NPY, NEW_IDX, OLD_IDX = (Path(_a.corpus), Path(_a.new_npy),
+                                     Path(_a.new_idx), Path(_a.old_idx))
 
 
 def fail(msg):
@@ -31,7 +39,7 @@ def fail(msg):
 
 for f in (CORPUS, NEW_NPY, NEW_IDX, OLD_IDX):
     if not f.exists():
-        fail(f"{f} not found (run from the repo root, after promote_film_cat50.ps1)")
+        fail(f"{f} not found (run from the repo root; see --help)")
 
 rows = len(pd.read_parquet(CORPUS, columns=["title"]))
 npy = np.load(NEW_NPY, mmap_mode="r")

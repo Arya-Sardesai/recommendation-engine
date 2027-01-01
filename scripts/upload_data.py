@@ -34,6 +34,10 @@ v9: book_series.parquet (Hardcover series + position per book, from
     started. Safe to upload before the app.py push: the live Space only
     reads it once the pushed app.py names B_SERIES. A missing file = the
     rule falls back to title / subtitle markers.
+v11: the Dec 31 update -- movie_faiss_bge_qwen_cat50_v4.index (films 121,768,
+    cat50), tv_faiss_bgem3_v4_kw_notitle.index (TV 30,958), movies_v4_meta /
+    tv_v4_meta parquets, movie_tags_v4 / tv_tags_v4. Upload all six BEFORE
+    pushing the app.py that names them (hf-space\\add_jan_update.py).
 v10: movie_faiss_bge_qwen_cat50.index (films on BGE-M3 + Qwen3-4B side by
     side, 2,048 numbers, ~1 GB). Upload BEFORE pushing the app.py that names
     it in M_FAISS. The .npy stays local: the Space reads vectors from the
@@ -144,6 +148,14 @@ FILES = [
     # Films on bge_qwen_cat50 (Dec 2026). Index only, ~1 GB. Upload BEFORE
     # pushing the app.py whose M_FAISS names it.
     "movie_faiss_bge_qwen_cat50.index",
+    # Dec 31 update (v11): catalogues fetched through Dec 2026, films on cat50.
+    # Indexes first, then catalogues + tags (upload order = the order below).
+    "movie_faiss_bge_qwen_cat50_v4.index",
+    "tv_faiss_bgem3_v4_kw_notitle.index",
+    "movies_v4_meta.parquet",
+    "tv_v4_meta.parquet",
+    "movie_tags_v4.parquet",
+    "tv_tags_v4.parquet",
     # --- tv ---
     # "tv_corpus.parquet",
     # "tv_tags.parquet",                    # keyword-derived, 49.9% coverage
